@@ -1,0 +1,3539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>根脉 — 家族传承</title>
+<style>
+/* ========== RESET ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+/* ========== THEME: 中式水墨 (default) ========== */
+[data-theme="chinese"] {
+  --bg: #F5F0E8;
+  --bg-deep: #EDE6D8;
+  --surface: #FAF7F0;
+  --surface2: #F0EBDF;
+  --ink: #2C1810;
+  --ink-light: #5C4033;
+  --muted: #8B7355;
+  --rule: #D4C5A9;
+  --accent: #8B2500;
+  --accent-light: #CD5C3C;
+  --accent2: #2E5D3A;
+  --accent2-light: #4A8C5C;
+  --gold: #B8860B;
+  --gold-light: #DAA520;
+  --red: #C41A1A;
+  --shadow: rgba(44, 24, 16, 0.08);
+  --shadow-heavy: rgba(44, 24, 16, 0.15);
+  --border-style: solid;
+  --border-radius: 2px;
+  --font-cn: 'STKaiti', 'KaiTi', '楷体', 'FangSong', '仿宋', serif;
+  --font-ui: 'STSong', 'SimSun', '宋体', 'Noto Serif SC', serif;
+  --heading-style: 'STKaiti', 'KaiTi', '楷体', serif;
+  --corner-deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h6v2H4v4H2V2z' fill='%23B8860B' fill-opacity='0.4'/%3E%3Cpath d='M22 2v6h-2V4h-4V2h6z' fill='%23B8860B' fill-opacity='0.4'/%3E%3Cpath d='M2 22h6v-2H4v-4H2v6z' fill='%23B8860B' fill-opacity='0.4'/%3E%3Cpath d='M22 22v-6h-2v4h-4v2h6z' fill='%23B8860B' fill-opacity='0.4'/%3E%3C/svg%3E");
+  --pattern-bg: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(212, 197, 169, 0.1) 10px,
+    rgba(212, 197, 169, 0.1) 11px
+  );
+}
+
+/* ========== THEME: 皖南徽派 ========== */
+[data-theme="japanese"] {
+  --bg: #F8F4EF;
+  --bg-deep: #EFE8DF;
+  --surface: #FDFCFA;
+  --surface2: #F2ECE4;
+  --ink: #2A2A2A;
+  --ink-light: #555;
+  --muted: #888;
+  --rule: #D5CCC0;
+  --accent: #B7403B;
+  --accent-light: #D4645E;
+  --accent2: #3B6B4E;
+  --accent2-light: #5A9A70;
+  --gold: #8B6914;
+  --gold-light: #A8802E;
+  --red: #C0392B;
+  --shadow: rgba(42, 42, 42, 0.06);
+  --shadow-heavy: rgba(42, 42, 42, 0.12);
+  --border-style: solid;
+  --border-radius: 0px;
+  --font-cn: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+  --font-ui: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  --heading-style: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --corner-deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='4' cy='4' r='2' fill='%23B7403B' fill-opacity='0.3'/%3E%3Ccircle cx='20' cy='4' r='2' fill='%23B7403B' fill-opacity='0.3'/%3E%3Ccircle cx='4' cy='20' r='2' fill='%23B7403B' fill-opacity='0.3'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%23B7403B' fill-opacity='0.3'/%3E%3C/svg%3E");
+  --pattern-bg: radial-gradient(circle at 20px 20px, rgba(183, 64, 59, 0.03) 1px, transparent 1px),
+                  radial-gradient(circle at 60px 60px, rgba(183, 64, 59, 0.03) 1px, transparent 1px);
+  --pattern-bg-size: 80px 80px;
+}
+
+/* ========== THEME: 现代简约 ========== */
+[data-theme="modern"] {
+  --bg: #FFFFFF;
+  --bg-deep: #F5F5F5;
+  --surface: #FFFFFF;
+  --surface2: #F8F8FA;
+  --ink: #1A1A2E;
+  --ink-light: #4A4A6A;
+  --muted: #8888AA;
+  --rule: #E0E0E8;
+  --accent: #6C5CE7;
+  --accent-light: #A29BFE;
+  --accent2: #00B894;
+  --accent2-light: #55EFC4;
+  --gold: #FDCB6E;
+  --gold-light: #FFEAA7;
+  --red: #E17055;
+  --shadow: rgba(26, 26, 46, 0.06);
+  --shadow-heavy: rgba(26, 26, 46, 0.12);
+  --border-style: solid;
+  --border-radius: 12px;
+  --font-cn: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --heading-style: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --corner-deco: none;
+  --pattern-bg: none;
+}
+
+/* ========== GLOBAL STYLES ========== */
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  min-height: 100vh;
+  transition: background 0.4s, color 0.4s;
+}
+
+h1, h2, h3, h4 { font-family: var(--heading-style); }
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+
+/* ========== HEADER ========== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 2px var(--border-style) var(--gold-light);
+  box-shadow: 0 2px 8px var(--shadow);
+  padding: 0 1.5rem;
+  transition: all 0.4s;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  gap: 1rem;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.header-brand .brand-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--border-radius);
+}
+.header-brand .brand-text {
+  font-family: var(--heading-style);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Theme switcher */
+.theme-switcher {
+  display: flex;
+  gap: 0.35rem;
+  background: var(--surface2);
+  padding: 3px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--rule);
+}
+.theme-btn {
+  padding: 5px 12px;
+  border: none;
+  border-radius: calc(var(--border-radius) - 2px);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-family: var(--font-ui);
+  background: transparent;
+  color: var(--muted);
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.theme-btn:hover { color: var(--ink); background: var(--bg); }
+.theme-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+/* Settings button */
+.settings-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--muted);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.settings-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+/* ========== NAV TABS ========== */
+.nav-tabs {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+  padding: 0 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-tab {
+  padding: 0.65rem 1.2rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-family: var(--font-ui);
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--ink-light); }
+.nav-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Page sections */
+.page-section { display: none; }
+.page-section.active { display: block; }
+
+/* ========== TREE VIEW ========== */
+.tree-container {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 2rem 1rem;
+  min-height: 400px;
+  overflow-x: auto;
+  transition: all 0.4s;
+}
+
+.tree-canvas-wrap {
+  position: relative;
+  min-width: 800px;
+  min-height: 380px;
+}
+
+/* Tree SVG lines */
+.tree-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tree-svg line {
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Tree nodes */
+.tree-level {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.tree-level + .tree-level {
+  margin-top: 3.5rem;
+}
+
+.tree-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  padding: 0.5rem;
+  border-radius: var(--border-radius);
+  transition: all 0.25s;
+  min-width: 90px;
+}
+.tree-node:hover {
+  background: var(--surface2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-heavy);
+}
+.tree-node.selected {
+  background: var(--accent);
+}
+.tree-node.selected * { color: #fff !important; }
+
+.node-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background: var(--surface2);
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  overflow: visible;
+  position: relative;
+}
+.tree-node.selected .node-avatar {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.node-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.3;
+}
+.node-nickname {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+}
+.tree-node.selected .node-nickname { color: rgba(255,255,255,0.7); }
+
+.node-add {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 0.4rem;
+}
+.node-add:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface2);
+}
+
+.spouse-group {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+.spouse-link {
+  color: var(--red);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  background: rgba(196, 26, 26, 0.08);
+  border-radius: 99px;
+}
+
+/* ========== PERSON DETAIL PANEL ========== */
+.detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  margin-top: 1.5rem;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.detail-header {
+  padding: 1.5rem 2rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.detail-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: var(--bg);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.detail-info h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.detail-info .detail-subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.detail-info .detail-names {
+  margin-top: 0.3rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.name-tag {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  background: var(--bg);
+}
+.name-tag.nick { border-color: var(--accent-light); color: var(--accent); }
+.name-tag.former { border-color: var(--accent2-light); color: var(--accent2); }
+
+.detail-body {
+  padding: 1.5rem 2rem;
+}
+
+.detail-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.2rem;
+}
+.detail-tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.detail-tab:hover { color: var(--ink-light); }
+.detail-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.detail-tab-content { display: none; }
+.detail-tab-content.active { display: block; }
+
+/* Info grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1.5rem;
+}
+.info-item label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.info-item .value {
+  font-size: 0.92rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  margin: 1rem 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--rule);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+  position: absolute;
+  left: -2rem;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timeline-dot.milestone { border-color: var(--gold); }
+.timeline-dot.milestone::after {
+  content: '★';
+  font-size: 0.55rem;
+  color: var(--gold);
+}
+.timeline-date {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.timeline-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.timeline-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.timeline-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--accent2);
+  margin-top: 0.25rem;
+}
+
+/* ========== MAP VIEW ========== */
+.map-container {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  min-height: 500px;
+}
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.map-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.map-filters {
+  display: flex;
+  gap: 0.35rem;
+}
+.map-filter-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-family: var(--font-ui);
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.map-filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.map-filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.map-canvas {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+/* Simplified map visualization */
+.map-svg-bg {
+  width: 100%;
+  height: 100%;
+}
+.map-pin {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.map-pin:hover { transform: scale(1.2); }
+
+.map-legend {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.legend-line {
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.map-tooltip {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 0.6rem 0.8rem;
+  box-shadow: 0 4px 12px var(--shadow-heavy);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+  min-width: 120px;
+}
+.map-tooltip.visible { opacity: 1; }
+.map-tooltip .tip-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.map-tooltip .tip-loc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+/* Migration path animation */
+@keyframes dash {
+  to { stroke-dashoffset: -20; }
+}
+.migration-path {
+  stroke-dasharray: 8 4;
+  animation: dash 1.5s linear infinite;
+}
+
+/* ========== STATS VIEW ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 1.2rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.stat-card:hover {
+  box-shadow: 0 4px 16px var(--shadow-heavy);
+  transform: translateY(-2px);
+}
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: var(--heading-style);
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.gen-chart {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+}
+.gen-chart h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+.gen-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.gen-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.gen-bar-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  min-width: 80px;
+  text-align: right;
+}
+.gen-bar-track {
+  flex: 1;
+  height: 24px;
+  background: var(--surface2);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+.gen-bar-fill {
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  transition: width 0.8s ease;
+  display: flex;
+  align-items: center;
+  padding-left: 0.6rem;
+}
+.gen-bar-count {
+  font-size: 0.72rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ========== CUSTOMIZE PAGE ========== */
+.customize-hero {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.ch-emoji {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.ch-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.ch-subtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Services grid */
+.customize-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 768px) {
+  .customize-services {
+    grid-template-columns: 1fr;
+  }
+}
+.cs-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cs-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px var(--shadow-heavy);
+}
+.cs-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.8rem;
+}
+.cs-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.cs-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.cs-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.cs-detail {
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--rule);
+}
+
+/* Process */
+.customize-process {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.cp-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.cp-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.cp-step {
+  text-align: center;
+  min-width: 100px;
+}
+.cp-num {
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin: 0 auto 0.5rem;
+}
+.cp-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cp-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+.cp-arrow {
+  font-size: 1.2rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Contact */
+.customize-contact {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.cc-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 768px) {
+  .cc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.cc-item {
+  text-align: center;
+  padding: 1rem;
+  background: var(--bg);
+  border-radius: var(--border-radius);
+}
+.cc-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+.cc-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.cc-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cc-hours {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ========== MODAL ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.visible { display: flex; }
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  max-width: 480px;
+  width: 100%;
+  padding: 1.5rem;
+  box-shadow: 0 16px 48px var(--shadow-heavy);
+  position: relative;
+}
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.form-group {
+  margin-bottom: 0.8rem;
+}
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--border-radius) - 2px);
+  font-size: 0.88rem;
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.1);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+.btn {
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--border-radius) - 2px);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+  transition: all 0.2s;
+}
+.btn:hover { box-shadow: 0 2px 6px var(--shadow); }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-light); }
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+}
+.btn-ghost:hover { color: var(--ink); background: var(--surface2); }
+.btn-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.btn-close:hover { background: var(--surface2); color: var(--ink); }
+
+/* ========== EMPTY STATE ========== */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+.empty-state .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+  opacity: 0.5;
+}
+.empty-state p { font-size: 0.9rem; }
+
+/* ========== CHINESE THEME EXTRAS ========== */
+[data-theme="chinese"] .tree-container,
+[data-theme="chinese"] .map-container,
+[data-theme="chinese"] .detail-panel {
+  position: relative;
+}
+[data-theme="chinese"] .tree-container::before,
+[data-theme="chinese"] .detail-panel::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px solid var(--gold-light);
+  border-radius: var(--border-radius);
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .header-inner { height: 48px; }
+  .header-brand .brand-text { font-size: 1rem; }
+  .theme-switcher { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .theme-btn { padding: 4px 8px; font-size: 0.72rem; }
+  .nav-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .main-content { padding: 1rem; }
+  .info-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .map-canvas { height: 320px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .detail-header { padding: 1rem; }
+  .detail-body { padding: 1rem; }
+}
+
+/* ========== DECORATIVE ========== */
+.deco-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.2rem 0;
+  color: var(--muted);
+}
+.deco-divider::before,
+.deco-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--rule);
+}
+[data-theme="chinese"] .deco-divider::before,
+[data-theme="chinese"] .deco-divider::after {
+  max-width: 120px;
+  background: var(--gold-light);
+}
+.deco-divider span { font-size: 0.75rem; }
+
+/* ========== NOTIFICATION ========== */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 300;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fadeInUp 0.3s ease;
+}
+
+/* ========== NODE ADD BUTTON ========== */
+.tree-node {
+  position: relative;
+  overflow: visible !important;
+}
+.node-add-btn {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 5;
+  line-height: 1;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.node-add-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 2px 6px var(--shadow-heavy);
+}
+.tree-node.selected .node-add-btn {
+  border-color: rgba(255,255,255,0.6);
+  color: #fff;
+  background: rgba(255,255,255,0.2);
+}
+.tree-node.selected .node-add-btn:hover {
+  background: #fff;
+  color: var(--accent);
+}
+
+/* ========== HEADER SETTINGS ========== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.settings-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.settings-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+/* ========== SETTINGS PANEL ========== */
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.settings-overlay.visible { display: flex; }
+.settings-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 48px var(--shadow-heavy);
+}
+.settings-header {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.settings-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+.settings-body {
+  padding: 1.2rem 1.5rem;
+}
+.settings-section {
+  margin-bottom: 1.5rem;
+}
+.settings-section:last-child { margin-bottom: 0; }
+.settings-section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.7rem;
+}
+
+/* Privacy option cards */
+.privacy-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.privacy-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.privacy-option:hover { border-color: var(--accent-light); }
+.privacy-option.selected {
+  border-color: var(--accent);
+  background: rgba(139, 37, 0, 0.03);
+}
+.privacy-option .po-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  flex-shrink: 0;
+  margin-top: 1px;
+  position: relative;
+}
+.privacy-option.selected .po-radio {
+  border-color: var(--accent);
+}
+.privacy-option.selected .po-radio::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.privacy-option .po-info { flex: 1; }
+.privacy-option .po-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+.privacy-option .po-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Member list */
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  border-radius: var(--border-radius);
+}
+.member-item .mi-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.member-item .mi-info { flex: 1; min-width: 0; }
+.member-item .mi-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.member-item .mi-role {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.member-item .mi-role-tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.mi-role-tag.creator { background: var(--accent); color: #fff; }
+.mi-role-tag.editor { background: var(--accent2); color: #fff; }
+.mi-role-tag.viewer { background: var(--bg-deep); color: var(--muted); border: 1px solid var(--rule); }
+
+/* Invite code */
+.invite-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  padding: 0.5rem 0.8rem;
+}
+.invite-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  outline: none;
+}
+.invite-box .btn-copy {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--border-radius) - 2px);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.invite-box .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Privacy notice */
+.privacy-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg2);
+  border-left: 3px solid var(--accent2);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.privacy-notice .notice-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ========== FAMILY SWITCHER ========== */
+.family-switcher {
+  position: relative;
+}
+.family-switcher-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--border-radius) - 2px);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.family-switcher-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 1px 4px var(--shadow);
+}
+.family-switcher-btn .switch-arrow {
+  font-size: 0.65rem;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.family-switcher-btn.open .switch-arrow {
+  transform: rotate(180deg);
+}
+.family-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 200px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 24px var(--shadow-heavy);
+  z-index: 50;
+  display: none;
+  overflow: hidden;
+}
+.family-dropdown.visible {
+  display: block;
+}
+.family-dropdown-item {
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: background 0.15s;
+  border-bottom: 1px solid var(--bg-deep);
+}
+.family-dropdown-item:last-child { border-bottom: none; }
+.family-dropdown-item:hover { background: var(--surface2); }
+.family-dropdown-item.active { background: var(--accent); color: #fff; }
+.family-dropdown-item.active * { color: #fff; }
+.family-dropdown-item .fdi-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background: var(--bg-deep);
+  flex-shrink: 0;
+}
+.family-dropdown-item.active .fdi-icon { background: rgba(255,255,255,0.15); }
+.family-dropdown-item .fdi-info {
+  flex: 1;
+  min-width: 0;
+}
+.family-dropdown-item .fdi-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.family-dropdown-item .fdi-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+.family-dropdown-item .fdi-count {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.family-dropdown-item .fdi-new {
+  font-size: 0.72rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.family-dropdown-divider {
+  padding: 0.4rem 1rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--rule);
+  letter-spacing: 0.05em;
+}
+
+/* ========== ANCESTOR TREE ========== */
+.ancestor-view {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+.ancestor-header {
+  padding: 1rem 1.5rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ancestor-title {
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ancestor-title .arrow-icon {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+.ancestor-filters {
+  display: flex;
+  gap: 0.35rem;
+}
+.ancestor-filter-btn {
+  padding: 4px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: var(--font-ui);
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.ancestor-filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ancestor-filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.ancestor-filter-btn.active.paternal {
+  background: var(--accent2);
+  border-color: var(--accent2);
+}
+.ancestor-filter-btn.active.maternal {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.ancestor-prompt {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+.ancestor-prompt .prompt-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.6rem;
+  opacity: 0.5;
+}
+.ancestor-prompt p {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+.ancestor-prompt .prompt-hint {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.ancestor-root-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.ancestor-root-badge .badge-emoji {
+  font-size: 1rem;
+}
+
+/* Ancestor tree canvas */
+.ancestor-tree-wrap {
+  padding: 2rem 1rem;
+  min-height: 300px;
+  overflow-x: auto;
+}
+.ancestor-tree-inner {
+  min-width: 800px;
+  position: relative;
+}
+.ancestor-tree-inner .tree-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Generation label */
+.gen-label {
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Ancestor node style variations */
+.tree-node.ancestor-paternal .node-avatar {
+  border-color: var(--accent2);
+}
+.tree-node.ancestor-maternal .node-avatar {
+  border-color: var(--red);
+}
+.tree-node.ancestor-self {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 37, 0, 0.2);
+}
+.tree-node.ancestor-self .node-avatar {
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+.tree-node.ancestor-self * { color: #fff !important; }
+
+/* Dimmed nodes for filtered view */
+.tree-node.dimmed {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Lineage path indicator */
+.lineage-path-paternal { stroke: var(--accent2) !important; stroke-width: 2.5 !important; }
+.lineage-path-maternal { stroke: var(--red) !important; stroke-width: 2.5 !important; }
+</style>
+</head>
+<body data-theme="chinese">
+
+<!-- Header -->
+<header class="app-header">
+  <div class="header-inner">
+    <a class="header-brand" href="#">
+      <div class="brand-icon">&#x1F331;</div>
+      <span class="brand-text">根脉</span>
+    </a>
+    <div class="family-switcher" id="familySwitcher">
+      <button class="family-switcher-btn" id="familySwitcherBtn" onclick="toggleFamilyDropdown()">
+        <span id="currentFamilyName">张氏家族</span>
+        <span class="switch-arrow">&#x25BC;</span>
+      </button>
+      <div class="family-dropdown" id="familyDropdown">
+        <div class="family-dropdown-divider">我的根脉</div>
+        <div class="family-dropdown-item active" data-family="zhang" onclick="switchFamily('zhang')">
+          <div class="fdi-icon">&#x1F333;</div>
+          <div class="fdi-info">
+            <div class="fdi-name">张氏家族</div>
+            <div class="fdi-desc">湖南衡阳 · 张德厚一脉</div>
+          </div>
+          <div class="fdi-count">13人</div>
+        </div>
+        <div class="family-dropdown-item" data-family="li" onclick="switchFamily('li')">
+          <div class="fdi-icon">&#x1F33E;</div>
+          <div class="fdi-info">
+            <div class="fdi-name">李氏家族</div>
+            <div class="fdi-desc">浙江杭州 · 李文远一脉</div>
+          </div>
+          <div class="fdi-count">8人</div>
+        </div>
+        <div class="family-dropdown-item" data-family="chen" onclick="switchFamily('chen')">
+          <div class="fdi-icon">&#x1F33B;</div>
+          <div class="fdi-info">
+            <div class="fdi-name">陈氏家族</div>
+            <div class="fdi-desc">福建泉州 · 陈大海一脉</div>
+          </div>
+          <div class="fdi-count">7人</div>
+        </div>
+        <div class="family-dropdown-divider">操作</div>
+        <div class="family-dropdown-item" onclick="createNewFamily()">
+          <div class="fdi-icon" style="background:var(--accent);color:#fff;">+</div>
+          <div class="fdi-info">
+            <div class="fdi-name">创建新根脉</div>
+          </div>
+          <div class="fdi-new">新建</div>
+        </div>
+      </div>
+    </div>
+    <div class="theme-switcher">
+      <button class="theme-btn active" data-theme-val="chinese">中式水墨</button>
+      <button class="theme-btn" data-theme-val="japanese">皖南徽派</button>
+      <button class="theme-btn" data-theme-val="modern">现代简约</button>
+    </div>
+    <button class="settings-btn" id="settingsBtn" onclick="openSettings()" title="隐私与权限设置">
+      <span>&#x2699;</span>
+    </button>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-page="tree">家谱树</button>
+    <button class="nav-tab" data-page="ancestor">溯源</button>
+    <button class="nav-tab" data-page="map">迁徙地图</button>
+    <button class="nav-tab" data-page="stats">家族统计</button>
+    <button class="nav-tab" data-page="customize">实体定制</button>
+  </nav>
+</header>
+
+<!-- Main -->
+<div class="main-content">
+
+  <!-- ===== TREE PAGE ===== -->
+  <div class="page-section active" id="page-tree">
+    <div class="tree-container" id="treeContainer">
+      <div class="tree-canvas-wrap" id="treeCanvas">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="detail-panel" id="detailPanel" style="display:none;">
+      <div class="detail-header" id="detailHeader"></div>
+      <div class="detail-body">
+        <div class="detail-tabs">
+          <button class="detail-tab active" data-dtab="info">基本信息</button>
+          <button class="detail-tab" data-dtab="story">人生故事</button>
+        </div>
+        <div class="detail-tab-content active" id="tab-info"></div>
+        <div class="detail-tab-content" id="tab-story"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ANCESTOR PAGE ===== -->
+  <div class="page-section" id="page-ancestor">
+    <div class="ancestor-view" id="ancestorView">
+      <div class="ancestor-header">
+        <div class="ancestor-title">
+          <span class="arrow-icon">&#x2B06;</span>
+          祖先溯源
+        </div>
+        <div class="ancestor-filters" id="ancestorFilters">
+          <button class="ancestor-filter-btn active" data-afilter="all">全部祖先</button>
+          <button class="ancestor-filter-btn paternal" data-afilter="paternal">父系</button>
+          <button class="ancestor-filter-btn maternal" data-afilter="maternal">母系</button>
+        </div>
+      </div>
+      <div id="ancestorContent">
+        <div class="ancestor-prompt" id="ancestorPrompt">
+          <div class="prompt-icon">&#x1F50D;</div>
+          <p>在族谱树中点击任意成员，即可追溯其祖先</p>
+          <p class="prompt-hint">支持查看父系、母系或全部祖先链路</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ancestor detail (reuses detail panel) -->
+    <div class="detail-panel" id="ancestorDetailPanel" style="display:none;margin-top:1.5rem;">
+      <div class="detail-header" id="ancestorDetailHeader"></div>
+      <div class="detail-body">
+        <div class="detail-tabs">
+          <button class="detail-tab active" data-dtab="ancestor-info">基本信息</button>
+          <button class="detail-tab" data-dtab="ancestor-story">人生故事</button>
+        </div>
+        <div class="detail-tab-content active" id="tab-ancestor-info"></div>
+        <div class="detail-tab-content" id="tab-ancestor-story"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAP PAGE ===== -->
+  <div class="page-section" id="page-map">
+    <div class="map-container">
+      <div class="map-header">
+        <div class="map-title">家族成员分布与迁徙轨迹</div>
+        <div class="map-filters">
+          <button class="map-filter-btn active" data-mfilter="all">全部</button>
+          <button class="map-filter-btn" data-mfilter="dist">分布</button>
+          <button class="map-filter-btn" data-mfilter="mig">迁徙</button>
+        </div>
+      </div>
+      <div class="map-canvas" id="mapCanvas">
+        <svg id="mapSvg" class="map-svg-bg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="map-tooltip" id="mapTooltip"></div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--accent);"></div>家族成员</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold);"></div>迁徙起点</div>
+        <div class="legend-item"><div class="legend-line" style="background:var(--accent2);"></div>迁徙路径</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--red);opacity:0.5;"></div>祖先起源</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STATS PAGE ===== -->
+  <div class="page-section" id="page-stats">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">家族总人数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statGen">0</div>
+        <div class="stat-label">传承代数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statCities">0</div>
+        <div class="stat-label">分布城市</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statStories">0</div>
+        <div class="stat-label">人生故事</div>
+      </div>
+    </div>
+    <div class="gen-chart">
+      <h3>各代人数分布</h3>
+      <div class="gen-bars" id="genBars"></div>
+    </div>
+  </div>
+
+  <!-- 实体族谱定制服务 -->
+  <div class="page-section" id="page-customize">
+    <div class="customize-hero">
+      <div class="ch-emoji">📖</div>
+      <h2 class="ch-title">实体族谱定制</h2>
+      <p class="ch-subtitle">将数字家谱化为可传世的纸质典藏，让家族记忆触手可及</p>
+    </div>
+
+    <div class="customize-services">
+      <div class="cs-card">
+        <div class="cs-icon">📜</div>
+        <h3 class="cs-name">古式线装本</h3>
+        <p class="cs-desc">传统宣纸 + 手工线装，封面采用绢布或锦缎，古朴典雅，适合珍藏传家。</p>
+        <div class="cs-price">¥ 1,280 起</div>
+        <div class="cs-detail">含：族谱排版设计 · 宣纸印刷 · 手工线装 · 锦盒包装</div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-icon">📕</div>
+        <h3 class="cs-name">精装硬壳本</h3>
+        <p class="cs-desc">铜版纸全彩印刷，硬壳封面烫金，适合家族聚会时分发传阅。</p>
+        <div class="cs-price">¥ 680 起</div>
+        <div class="cs-detail">含：全彩排版设计 · 铜版纸印刷 · 硬壳精装 · 覆膜封面</div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-icon">📱</div>
+        <h3 class="cs-name">电子族谱册</h3>
+        <p class="cs-desc">PDF / EPUB 双格式，支持手机、平板、电脑多端阅读，随时分享。</p>
+        <div class="cs-price">¥ 128 起</div>
+        <div class="cs-detail">含：电子排版 · 互动目录 · 高清图片 · 多端适配</div>
+      </div>
+    </div>
+
+    <div class="customize-process">
+      <h3 class="cp-title">定制流程</h3>
+      <div class="cp-steps">
+        <div class="cp-step">
+          <div class="cp-num">1</div>
+          <div class="cp-label">提交需求</div>
+          <div class="cp-hint">确认家族数据与定制规格</div>
+        </div>
+        <div class="cp-arrow">→</div>
+        <div class="cp-step">
+          <div class="cp-num">2</div>
+          <div class="cp-label">排版设计</div>
+          <div class="cp-hint">3-5个工作日出样稿</div>
+        </div>
+        <div class="cp-arrow">→</div>
+        <div class="cp-step">
+          <div class="cp-num">3</div>
+          <div class="cp-label">确认打样</div>
+          <div class="cp-hint">客户审核修改至满意</div>
+        </div>
+        <div class="cp-arrow">→</div>
+        <div class="cp-step">
+          <div class="cp-num">4</div>
+          <div class="cp-label">印刷交付</div>
+          <div class="cp-hint">7-10个工作日发货</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="customize-contact">
+      <h3 class="cc-title">联系我们</h3>
+      <div class="cc-grid">
+        <div class="cc-item">
+          <div class="cc-icon">📞</div>
+          <div class="cc-label">咨询电话</div>
+          <div class="cc-value">400-XXXX-XXXX</div>
+        </div>
+        <div class="cc-item">
+          <div class="cc-icon">💬</div>
+          <div class="cc-label">微信客服</div>
+          <div class="cc-value">genmai_XXXX</div>
+        </div>
+        <div class="cc-item">
+          <div class="cc-icon">✉️</div>
+          <div class="cc-label">电子邮箱</div>
+          <div class="cc-value">custom@XXXX.app</div>
+        </div>
+        <div class="cc-item">
+          <div class="cc-icon">📍</div>
+          <div class="cc-label">办公地址</div>
+          <div class="cc-value">北京市朝阳区建国路XXXX号</div>
+        </div>
+      </div>
+      <div class="cc-hours">
+        <text>服务时间：周一至周六 09:00 - 18:00</text>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Add Person Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <button class="btn-close" onclick="closeModal()">&times;</button>
+    <div class="modal-title" id="modalTitle">添加家庭成员</div>
+    <form id="addForm" onsubmit="return handleAddPerson(event)">
+      <div class="form-group">
+        <label>姓名 *</label>
+        <input type="text" id="fName" required placeholder="请输入姓名">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>昵称</label>
+          <input type="text" id="fNick" placeholder="小名 / 日常称呼">
+        </div>
+        <div class="form-group">
+          <label>曾用名</label>
+          <input type="text" id="fFormer" placeholder="历史上的曾用名">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>性别</label>
+          <select id="fGender">
+            <option value="male">男</option>
+            <option value="female">女</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>关系类型</label>
+          <select id="fRelation">
+            <option value="child">子女</option>
+            <option value="spouse">配偶</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>出生年份</label>
+          <input type="text" id="fBirth" placeholder="如：1960">
+        </div>
+        <div class="form-group">
+          <label>出生地</label>
+          <input type="text" id="fBirthLoc" placeholder="如：湖南长沙">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>简介</label>
+        <textarea id="fBio" rows="2" placeholder="简单介绍此人"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">取消</button>
+        <button type="submit" class="btn btn-primary">确认添加</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Settings Panel -->
+<div class="settings-overlay" id="settingsOverlay" onclick="if(event.target===this)closeSettings()">
+  <div class="settings-panel">
+    <div class="settings-header">
+      <h3>隐私与权限设置</h3>
+      <button class="btn-close" onclick="closeSettings()">&times;</button>
+    </div>
+    <div class="settings-body">
+      <!-- Visibility -->
+      <div class="settings-section">
+        <div class="settings-section-title">族谱可见性</div>
+        <div class="privacy-options" id="privacyOptions">
+          <button class="privacy-option selected" data-vis="private" onclick="setVisibility('private')">
+            <div class="po-radio"></div>
+            <div class="po-info">
+              <div class="po-title">&#x1F512; 私密</div>
+              <div class="po-desc">仅创建者和已邀请成员可查看，不会被搜索到</div>
+            </div>
+          </button>
+          <button class="privacy-option" data-vis="invite_only" onclick="setVisibility('invite_only')">
+            <div class="po-radio"></div>
+            <div class="po-info">
+              <div class="po-title">&#x1F4E7; 邀请制</div>
+              <div class="po-desc">持有邀请链接或邀请码的用户可以申请加入</div>
+            </div>
+          </button>
+          <button class="privacy-option" data-vis="public" onclick="setVisibility('public')">
+            <div class="po-radio"></div>
+            <div class="po-info">
+              <div class="po-title">&#x1F310; 公开</div>
+              <div class="po-desc">任何人都可以通过搜索找到并查看（不可编辑）</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Members -->
+      <div class="settings-section">
+        <div class="settings-section-title">成员管理</div>
+        <div class="member-list" id="memberList"></div>
+      </div>
+
+      <!-- Invite -->
+      <div class="settings-section" id="inviteSection">
+        <div class="settings-section-title">邀请加入</div>
+        <div class="invite-box">
+          <input type="text" id="inviteCodeInput" readonly value="">
+          <button class="btn-copy" onclick="copyInviteLink()">复制链接</button>
+        </div>
+      </div>
+
+      <!-- Privacy Notice -->
+      <div class="settings-section">
+        <div class="privacy-notice">
+          <span class="notice-icon">&#x1F6C8;</span>
+          <span>您的族谱数据仅存储在本地演示中。正式上线后，所有数据将加密存储，仅授权成员可访问。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== DATA ==========
+const EMOJIS = {
+  male: ['👨','👴','👴🏻','👨‍🦳','🧑','👨‍🎓','🧔','👨‍🏫','🧑‍💻','👴🏽'],
+  female: ['👩','👵','👵🏻','👩‍🦳','👩‍🦰','👩‍🎓','👩‍🏫','👩‍🍳','👵🏽','👧']
+};
+
+// ========== MULTI-FAMILY DATA STORE ==========
+const allFamilies = {
+  zhang: null, // will be set below
+  li: {
+    name: '李氏家族',
+    desc: '浙江杭州 · 李文远一脉',
+    persons: [
+      { id: 'l1', name: '李文远', gender: 'male', birth: '1930', death: '2005', birthLoc: '浙江杭州', bio: '李氏家族第一代，杭州书香门第。', nickname: '文公', formerNames: [], emoji: '👴',
+        stories: [
+          { type: 'birth', date: '1930年', title: '出生于杭州', desc: '杭州西湖边一个书香世家', loc: '浙江杭州', milestone: true },
+          { type: 'work', date: '1952年', title: '任教浙江大学', desc: '成为浙江大学中文系教授', loc: '浙江杭州' }
+        ]
+      },
+      { id: 'l2', name: '赵玉华', gender: 'female', birth: '1933', death: '2010', birthLoc: '浙江绍兴', bio: '李文远之妻，绍兴赵家之女。', nickname: '玉姑', formerNames: [], emoji: '👵',
+        stories: [{ type: 'birth', date: '1933年', title: '出生于绍兴', desc: '绍兴城里一户殷实人家之女', loc: '浙江绍兴' }]
+      },
+      { id: 'l3', name: '李志明', gender: 'male', birth: '1958', birthLoc: '浙江杭州', bio: '长子，继承父业从事教育。', nickname: '志明', formerNames: [], emoji: '👨‍🦳',
+        stories: [
+          { type: 'birth', date: '1958年', title: '出生于杭州', desc: '李家长子', loc: '浙江杭州' },
+          { type: 'work', date: '1980年', title: '成为中学教师', desc: '在杭州第一中学教语文' },
+          { type: 'move', date: '2000年', title: '退休定居', desc: '退休后在杭州西湖边安享晚年', loc: '浙江杭州' }
+        ]
+      },
+      { id: 'l4', name: '陈小兰', gender: 'female', birth: '1960', birthLoc: '浙江宁波', bio: '李志明之妻，宁波人。', nickname: '兰姐', formerNames: [], emoji: '👩‍🦳',
+        stories: [{ type: 'birth', date: '1960年', title: '出生于宁波', desc: '宁波一户渔民家庭之女', loc: '浙江宁波' }]
+      },
+      { id: 'l5', name: '李志强', gender: 'male', birth: '1962', birthLoc: '浙江杭州', bio: '次子，经商。', nickname: '强子', formerNames: [], emoji: '👨‍🎓',
+        stories: [
+          { type: 'birth', date: '1962年', title: '出生于杭州', desc: '李家次子', loc: '浙江杭州' },
+          { type: 'move', date: '1990年', title: '移居上海', desc: '因生意拓展移居上海', loc: '上海', milestone: true }
+        ]
+      },
+      { id: 'l6', name: '李婷', gender: 'female', birth: '1985', birthLoc: '浙江杭州', bio: '李志明之女，医生。', nickname: '婷婷', formerNames: [], emoji: '👩‍⚕️',
+        stories: [
+          { type: 'birth', date: '1985年', title: '出生于杭州', desc: '李家第三代', loc: '浙江杭州' },
+          { type: 'work', date: '2010年', title: '成为主任医师', desc: '在省人民医院工作' }
+        ]
+      },
+      { id: 'l7', name: '李航', gender: 'male', birth: '1988', birthLoc: '浙江杭州', bio: '李志明之子，IT工程师。', nickname: '航哥', formerNames: [], emoji: '🧑‍💻',
+        stories: [
+          { type: 'birth', date: '1988年', title: '出生于杭州', desc: '李家第三代儿子', loc: '浙江杭州' },
+          { type: 'move', date: '2015年', title: '迁居深圳', desc: '加入深圳某科技公司', loc: '广东深圳', milestone: true }
+        ]
+      },
+      { id: 'l8', name: '李泽宇', gender: 'male', birth: '2018', birthLoc: '上海', bio: '李志强之子，幼年。', nickname: '宇宝', formerNames: [], emoji: '👶',
+        stories: [{ type: 'birth', date: '2018年', title: '出生于上海', desc: '李家第四代', loc: '上海' }]
+      }
+    ],
+    relations: [
+      ['l1','l2','spouse'],['l1','l3','parent-child'],['l1','l5','parent-child'],
+      ['l3','l4','spouse'],['l3','l6','parent-child'],['l3','l7','parent-child'],
+      ['l5','l8','parent-child']
+    ],
+    tree: { root: 'l1', children: { 'l1': { spouse: 'l2', children: ['l3','l5'] }, 'l3': { spouse: 'l4', children: ['l6','l7'] }, 'l5': { spouse: null, children: ['l8'] } } },
+    ancestors: {
+      'l3': { father: 'l1', mother: 'l2' },
+      'l5': { father: 'l1', mother: 'l2' },
+      'l6': { father: 'l3', mother: 'l4' },
+      'l7': { father: 'l3', mother: 'l4' },
+      'l8': { father: 'l5', mother: null },
+      'l1': { father: null, mother: null },
+      'l2': { father: null, mother: null },
+    },
+    permissions: {
+      visibility: 'private',
+      creator: 'current_user',
+      members: [{ userId: 'current_user', role: 'creator', name: '我', joinedAt: '2026-07-01' }],
+      inviteCode: 'li2026',
+      allowExport: true,
+      allowSearch: false
+    }
+  },
+  chen: {
+    name: '陈氏家族',
+    desc: '福建泉州 · 陈大海一脉',
+    persons: [
+      { id: 'c1', name: '陈大海', gender: 'male', birth: '1920', death: '1990', birthLoc: '福建泉州', bio: '陈氏家族第一代，泉州渔民。', nickname: '海公', formerNames: [], emoji: '👴',
+        stories: [
+          { type: 'birth', date: '1920年', title: '出生于泉州', desc: '泉州港一户渔民家庭', loc: '福建泉州', milestone: true },
+          { type: 'work', date: '1945年', title: '经营渔船', desc: '战后购入渔船开始自营渔业' }
+        ]
+      },
+      { id: 'c2', name: '林秀珍', gender: 'female', birth: '1923', death: '1998', birthLoc: '福建泉州', bio: '陈大海之妻。', nickname: '珍姑', formerNames: [], emoji: '👵',
+        stories: [{ type: 'birth', date: '1923年', title: '出生于泉州', desc: '泉州城中一户商人家庭之女', loc: '福建泉州' }]
+      },
+      { id: 'c3', name: '陈国华', gender: 'male', birth: '1948', birthLoc: '福建泉州', bio: '长子，继承渔业。', nickname: '华哥', formerNames: [], emoji: '👨‍🦳',
+        stories: [
+          { type: 'birth', date: '1948年', title: '出生于泉州', desc: '陈家长子', loc: '福建泉州' },
+          { type: 'work', date: '1970年', title: '创办海鲜加工厂', desc: '从渔业转向水产加工' }
+        ]
+      },
+      { id: 'c4', name: '黄美琴', gender: 'female', birth: '1950', birthLoc: '福建厦门', bio: '陈国华之妻。', nickname: '琴姐', formerNames: [], emoji: '👩‍🦳',
+        stories: [{ type: 'birth', date: '1950年', title: '出生于厦门', desc: '厦门一户归侨家庭之女', loc: '福建厦门' }]
+      },
+      { id: 'c5', name: '陈国兴', gender: 'male', birth: '1952', birthLoc: '福建泉州', bio: '次子，移民东南亚。', nickname: '兴弟', formerNames: [], emoji: '👨‍🎓',
+        stories: [
+          { type: 'birth', date: '1952年', title: '出生于泉州', desc: '陈家次子', loc: '福建泉州' },
+          { type: 'move', date: '1980年', title: '移居马来西亚', desc: '改革开放后移居马来西亚经商', loc: '马来西亚', milestone: true }
+        ]
+      },
+      { id: 'c6', name: '陈晓东', gender: 'male', birth: '1975', birthLoc: '福建泉州', bio: '陈国华之子，经营家族企业。', nickname: '东哥', formerNames: [], emoji: '🧑',
+        stories: [
+          { type: 'birth', date: '1975年', title: '出生于泉州', desc: '陈家第三代', loc: '福建泉州' },
+          { type: 'work', date: '2000年', title: '接手家族企业', desc: '从父亲手中接手海鲜加工厂' }
+        ]
+      },
+      { id: 'c7', name: '陈嘉慧', gender: 'female', birth: '1978', birthLoc: '福建泉州', bio: '陈国华之女，教师。', nickname: '慧慧', formerNames: [], emoji: '👩‍🏫',
+        stories: [
+          { type: 'birth', date: '1978年', title: '出生于泉州', desc: '陈家第三代女儿', loc: '福建泉州' },
+          { type: 'move', date: '2005年', title: '定居福州', desc: '在福州一所中学任教', loc: '福建福州', milestone: true }
+        ]
+      }
+    ],
+    relations: [
+      ['c1','c2','spouse'],['c1','c3','parent-child'],['c1','c5','parent-child'],
+      ['c3','c4','spouse'],['c3','c6','parent-child'],['c3','c7','parent-child']
+    ],
+    tree: { root: 'c1', children: { 'c1': { spouse: 'c2', children: ['c3','c5'] }, 'c3': { spouse: 'c4', children: ['c6','c7'] }, 'c5': { spouse: null, children: [] } } },
+    ancestors: {
+      'c3': { father: 'c1', mother: 'c2' },
+      'c5': { father: 'c1', mother: 'c2' },
+      'c6': { father: 'c3', mother: 'c4' },
+      'c7': { father: 'c3', mother: 'c4' },
+      'c1': { father: null, mother: null },
+      'c2': { father: null, mother: null },
+    },
+    permissions: {
+      visibility: 'private',
+      creator: 'current_user',
+      members: [{ userId: 'current_user', role: 'creator', name: '我', joinedAt: '2026-07-01' }],
+      inviteCode: 'chen2026',
+      allowExport: true,
+      allowSearch: false
+    }
+  }
+};
+
+let currentFamilyKey = 'zhang';
+
+let familyData = {
+  persons: [
+    {
+      id: 'p1', name: '张德厚', gender: 'male', birth: '1925', death: '2010',
+      birthLoc: '湖南衡阳', bio: '张氏家族第一代，早年务农，后迁至长沙。',
+      nickname: '德公', formerNames: [], emoji: '👴',
+      stories: [
+        { type: 'birth', date: '1925年', title: '出生于衡阳', desc: '在衡阳县一个普通农户家庭出生', loc: '湖南衡阳', milestone: true },
+        { type: 'move', date: '1950年', title: '迁至长沙', desc: '因工作调动，全家从衡阳迁至长沙市区', loc: '湖南长沙', milestone: true },
+        { type: 'work', date: '1955年', title: '进入长沙纺织厂', desc: '成为长沙纺织厂的一名技术工人' },
+        { type: 'family', date: '1985年', title: '退休', desc: '从纺织厂光荣退休，开始含饴弄孙的生活' }
+      ]
+    },
+    {
+      id: 'p2', name: '王秀英', gender: 'female', birth: '1928', death: '2015',
+      birthLoc: '湖南长沙', bio: '张德厚之妻，一生操持家务，勤劳朴实。',
+      nickname: '秀姑', formerNames: [], emoji: '👵',
+      stories: [
+        { type: 'birth', date: '1928年', title: '出生于长沙', desc: '长沙城内一个小商贩之女', loc: '湖南长沙' },
+        { type: 'family', date: '1949年', title: '与张德厚结婚', desc: '经媒人介绍嫁入张家', loc: '湖南衡阳' }
+      ]
+    },
+    {
+      id: 'p3', name: '张建国', gender: 'male', birth: '1955',
+      birthLoc: '湖南长沙', bio: '长子，改革开放后经商有成。',
+      nickname: '建国', formerNames: ['张建设'], emoji: '👨‍🦳',
+      stories: [
+        { type: 'birth', date: '1955年', title: '出生于长沙', desc: '张家第一个孩子出生', loc: '湖南长沙' },
+        { type: 'edu', date: '1973年', title: '高中毕业', desc: '在长沙市第一中学完成高中学业', loc: '湖南长沙' },
+        { type: 'work', date: '1985年', title: '下海经商', desc: '辞去国企工作，开始个体经商' },
+        { type: 'move', date: '2005年', title: '迁居深圳', desc: '因生意拓展，举家南迁至深圳', loc: '广东深圳', milestone: true },
+        { type: 'work', date: '2010年', title: '创办电子公司', desc: '在深圳注册成立了自己的电子科技公司' }
+      ]
+    },
+    {
+      id: 'p4', name: '李淑芬', gender: 'female', birth: '1958',
+      birthLoc: '湖南湘潭', bio: '张建国之妻，湘潭人氏，教师出身。',
+      nickname: '芬姐', formerNames: [], emoji: '👩‍🦳',
+      stories: [
+        { type: 'birth', date: '1958年', title: '出生于湘潭', desc: '湘潭县一户书香门第之女', loc: '湖南湘潭' },
+        { type: 'family', date: '1980年', title: '与张建国结婚', desc: '经同事介绍相识结婚', loc: '湖南长沙' }
+      ]
+    },
+    {
+      id: 'p5', name: '张建军', gender: 'male', birth: '1960',
+      birthLoc: '湖南长沙', bio: '次子，大学毕业后留校任教。',
+      nickname: '军哥', formerNames: [], emoji: '👨‍🎓',
+      stories: [
+        { type: 'birth', date: '1960年', title: '出生于长沙', desc: '张家第二个儿子', loc: '湖南长沙' },
+        { type: 'edu', date: '1978年', title: '考入北京大学', desc: '恢复高考后考入北大物理系', loc: '北京' },
+        { type: 'edu', date: '1985年', title: '硕士毕业留校', desc: '完成硕士学位后留校任讲师', loc: '北京' },
+        { type: 'move', date: '1995年', title: '赴美访学', desc: '作为访问学者前往美国斯坦福大学', loc: '美国硅谷', milestone: true }
+      ]
+    },
+    {
+      id: 'p6', name: '张美玲', gender: 'female', birth: '1963',
+      birthLoc: '湖南长沙', bio: '小女，后嫁至北京。',
+      nickname: '美美', formerNames: ['张梅玲'], emoji: '👩',
+      stories: [
+        { type: 'birth', date: '1963年', title: '出生于长沙', desc: '张家小女儿出生', loc: '湖南长沙' },
+        { type: 'move', date: '1988年', title: '嫁至北京', desc: '毕业后留在北京工作结婚', loc: '北京', milestone: true }
+      ]
+    },
+    {
+      id: 'p7', name: '张明', gender: 'male', birth: '1982',
+      birthLoc: '湖南长沙', bio: '张建国长子，软件工程师。',
+      nickname: '小明', formerNames: [], emoji: '🧑‍💻',
+      stories: [
+        { type: 'birth', date: '1982年', title: '出生于长沙', desc: '张家第三代第一个孩子', loc: '湖南长沙' },
+        { type: 'move', date: '2005年', title: '随父迁深圳', desc: '大学毕业后在深圳工作', loc: '广东深圳' },
+        { type: 'work', date: '2012年', title: '加入互联网公司', desc: '成为某大型互联网公司的高级工程师' }
+      ]
+    },
+    {
+      id: 'p8', name: '张静', gender: 'female', birth: '1985',
+      birthLoc: '湖南长沙', bio: '张建国之女，设计师。',
+      nickname: '静静', formerNames: [], emoji: '👩‍🎨',
+      stories: [
+        { type: 'birth', date: '1985年', title: '出生于长沙', desc: '张家第三代女儿', loc: '湖南长沙' },
+        { type: 'move', date: '2010年', title: '定居上海', desc: '研究生毕业后留在上海工作', loc: '上海', milestone: true },
+        { type: 'work', date: '2015年', title: '成立设计工作室', desc: '在上海创办了自己的室内设计工作室' }
+      ]
+    },
+    {
+      id: 'p9', name: '张浩', gender: 'male', birth: '1988',
+      birthLoc: '北京', bio: '张建军之子，在美国定居。',
+      nickname: '浩浩', formerNames: [], emoji: '🧑',
+      stories: [
+        { type: 'birth', date: '1988年', title: '出生于北京', desc: '张建军在北京出生的孩子', loc: '北京' },
+        { type: 'move', date: '2006年', title: '赴美留学', desc: '高中毕业后赴美国读大学', loc: '美国硅谷', milestone: true },
+        { type: 'work', date: '2012年', title: '在硅谷工作', desc: '加入一家科技创业公司' }
+      ]
+    },
+    // ===== 祖辈（反向族谱数据）=====
+    {
+      id: 'p10', name: '张老爷', gender: 'male', birth: '1898', death: '1960',
+      birthLoc: '湖南衡阳', bio: '张德厚之父，衡阳当地有名的乡绅。',
+      nickname: '老爷子', formerNames: [], emoji: '👴🏻',
+      stories: [
+        { type: 'birth', date: '1898年', title: '出生于衡阳', desc: '衡阳张家第一代有记载的男丁', loc: '湖南衡阳' }
+      ]
+    },
+    {
+      id: 'p11', name: '周氏', gender: 'female', birth: '1902', death: '1970',
+      birthLoc: '湖南衡阳', bio: '张德厚之母，衡阳周家之女。',
+      nickname: '周婆婆', formerNames: [], emoji: '👵🏻',
+      stories: [
+        { type: 'birth', date: '1902年', title: '出生于衡阳', desc: '衡阳城东周家之女', loc: '湖南衡阳' }
+      ]
+    },
+    {
+      id: 'p12', name: '王老爷', gender: 'male', birth: '1900', death: '1968',
+      birthLoc: '湖南长沙', bio: '王秀英之父，长沙城内小商贩，经营杂货铺。',
+      nickname: '王老', formerNames: [], emoji: '👴🏻',
+      stories: [
+        { type: 'birth', date: '1900年', title: '出生于长沙', desc: '长沙城内一户小商户之子', loc: '湖南长沙' },
+        { type: 'work', date: '1920年', title: '经营杂货铺', desc: '在长沙城南开了一家杂货铺' }
+      ]
+    },
+    {
+      id: 'p13', name: '刘氏', gender: 'female', birth: '1905', death: '1980',
+      birthLoc: '湖南长沙', bio: '王秀英之母，长沙刘家之女，擅长湘绣。',
+      nickname: '刘婆婆', formerNames: [], emoji: '👵🏻',
+      stories: [
+        { type: 'birth', date: '1905年', title: '出生于长沙', desc: '长沙城内刘家小女儿', loc: '湖南长沙' }
+      ]
+    },
+    // ===== 第四代 =====
+    {
+      id: 'p20', name: '林晓薇', gender: 'female', birth: '1985',
+      birthLoc: '广东深圳', bio: '张明之妻，深圳本地人，中学教师。',
+      nickname: '薇薇', formerNames: [], emoji: '👩‍🏫',
+      stories: [
+        { type: 'birth', date: '1985年', title: '出生于深圳', desc: '深圳原住民家庭独生女', loc: '广东深圳' },
+        { type: 'family', date: '2010年', title: '与张明结婚', desc: '经朋友介绍相识，一年后结婚', loc: '广东深圳' }
+      ]
+    },
+    {
+      id: 'p14', name: '张思远', gender: 'male', birth: '2010',
+      birthLoc: '广东深圳', bio: '张明长子，大学在读，热爱编程。',
+      nickname: '远远', formerNames: [], emoji: '👦',
+      stories: [
+        { type: 'birth', date: '2010年', title: '出生于深圳', desc: '张家第四代长孙', loc: '广东深圳' },
+        { type: 'edu', date: '2028年', title: '考入清华大学', desc: '以优异成绩考入计算机系', loc: '北京', milestone: true }
+      ]
+    },
+    {
+      id: 'p15', name: '张思琪', gender: 'female', birth: '2012',
+      birthLoc: '广东深圳', bio: '张明之女，高中生，喜欢画画。',
+      nickname: '琪琪', formerNames: [], emoji: '👧',
+      stories: [
+        { type: 'birth', date: '2012年', title: '出生于深圳', desc: '张家第四代孙女', loc: '广东深圳' }
+      ]
+    },
+    {
+      id: 'p21', name: '赵明轩', gender: 'male', birth: '1983',
+      birthLoc: '上海', bio: '张静之夫，上海人，金融从业者。',
+      nickname: '轩哥', formerNames: [], emoji: '👨‍💼',
+      stories: [
+        { type: 'birth', date: '1983年', title: '出生于上海', desc: '上海静安一户人家之子', loc: '上海' },
+        { type: 'family', date: '2012年', title: '与张静结婚', desc: '在工作中相识相恋', loc: '上海' }
+      ]
+    },
+    {
+      id: 'p16', name: '李小雨', gender: 'female', birth: '2015',
+      birthLoc: '上海', bio: '张静之女，初中生，擅长钢琴。',
+      nickname: '小雨', formerNames: [], emoji: '👧',
+      stories: [
+        { type: 'birth', date: '2015年', title: '出生于上海', desc: '张家第四代外孙女', loc: '上海' }
+      ]
+    },
+    {
+      id: 'p22', name: 'Emily Zhang', gender: 'female', birth: '1990',
+      birthLoc: '美国加州', bio: '张浩之妻，美籍华裔，软件工程师。',
+      nickname: 'Emily', formerNames: [], emoji: '👩‍💻',
+      stories: [
+        { type: 'birth', date: '1990年', title: '出生于加州', desc: '硅谷第二代华裔移民', loc: '美国加州' },
+        { type: 'family', date: '2016年', title: '与张浩结婚', desc: '在科技公司年会上相识', loc: '美国硅谷' }
+      ]
+    },
+    {
+      id: 'p17', name: '张艾琳', gender: 'female', birth: '2018',
+      birthLoc: '美国硅谷', bio: '张浩之女，学龄前儿童。',
+      nickname: '艾琳', formerNames: [], emoji: '👶',
+      stories: [
+        { type: 'birth', date: '2018年', title: '出生于硅谷', desc: '张家第四代，中美混血', loc: '美国硅谷' }
+      ]
+    },
+    {
+      id: 'p23', name: '刘建国', gender: 'male', birth: '1960',
+      birthLoc: '北京', bio: '张美玲之夫，北京人，国企干部。',
+      nickname: '老刘', formerNames: [], emoji: '👨‍🦳',
+      stories: [
+        { type: 'birth', date: '1960年', title: '出生于北京', desc: '北京东城一户干部家庭', loc: '北京' },
+        { type: 'family', date: '1988年', title: '与张美玲结婚', desc: '经单位同事介绍相识', loc: '北京' }
+      ]
+    },
+    {
+      id: 'p18', name: '王浩宇', gender: 'male', birth: '1995',
+      birthLoc: '北京', bio: '张美玲之子，互联网公司产品经理。',
+      nickname: '浩宇', formerNames: [], emoji: '🧑',
+      stories: [
+        { type: 'birth', date: '1995年', title: '出生于北京', desc: '张家第四代', loc: '北京' },
+        { type: 'move', date: '2018年', title: '迁居杭州', desc: '入职阿里巴巴，定居杭州', loc: '浙江杭州', milestone: true }
+      ]
+    },
+    // ===== 第五代 =====
+    {
+      id: 'p19', name: '张宇航', gender: 'male', birth: '2035',
+      birthLoc: '北京', bio: '张思远之子，张家第五代。',
+      nickname: '航航', formerNames: [], emoji: '👶',
+      stories: [
+        { type: 'birth', date: '2035年', title: '出生于北京', desc: '张家第五代，张思远婚后育有一子', loc: '北京' }
+      ]
+    }
+  ],
+  // Relations: [fromId, toId, type]
+  relations: [
+    ['p1', 'p2', 'spouse'],
+    ['p1', 'p3', 'parent-child'],
+    ['p1', 'p5', 'parent-child'],
+    ['p1', 'p6', 'parent-child'],
+    ['p3', 'p4', 'spouse'],
+    ['p3', 'p7', 'parent-child'],
+    ['p3', 'p8', 'parent-child'],
+    ['p5', 'p9', 'parent-child'],
+    ['p7', 'p20', 'spouse'],
+    ['p7', 'p14', 'parent-child'],
+    ['p7', 'p15', 'parent-child'],
+    ['p8', 'p21', 'spouse'],
+    ['p8', 'p16', 'parent-child'],
+    ['p9', 'p22', 'spouse'],
+    ['p9', 'p17', 'parent-child'],
+    ['p6', 'p23', 'spouse'],
+    ['p6', 'p18', 'parent-child'],
+    ['p14', 'p19', 'parent-child'],
+  ],
+  // Family tree structure for rendering (descending - parent to children)
+  tree: {
+    root: 'p1',
+    children: {
+      'p1': { spouse: 'p2', children: ['p3', 'p5', 'p6'] },
+      'p3': { spouse: 'p4', children: ['p7', 'p8'] },
+      'p5': { spouse: null, children: ['p9'] },
+      'p6': { spouse: 'p23', children: ['p18'] },
+      'p7': { spouse: 'p20', children: ['p14', 'p15'] },
+      'p8': { spouse: 'p21', children: ['p16'] },
+      'p9': { spouse: 'p22', children: ['p17'] },
+      'p14': { spouse: null, children: ['p19'] },
+    }
+  },
+  // Ancestor tree (ascending - child to parents)
+  // ancestors[personId] = { father: personId|null, mother: personId|null }
+  // Allows tracing lineage from any person upward through both paternal and maternal lines
+  ancestors: {
+    'p7':  { father: 'p3', mother: 'p4' },
+    'p8':  { father: 'p3', mother: 'p4' },
+    'p9':  { father: 'p5', mother: null },
+    'p3':  { father: 'p1', mother: 'p2' },
+    'p5':  { father: 'p1', mother: 'p2' },
+    'p6':  { father: 'p1', mother: 'p2' },
+    'p1':  { father: 'p10', mother: 'p11' },
+    'p2':  { father: 'p12', mother: 'p13' },
+    // 第四代
+    'p14': { father: 'p7', mother: 'p20' },
+    'p15': { father: 'p7', mother: 'p20' },
+    'p16': { father: 'p21', mother: 'p8' },
+    'p17': { father: 'p9', mother: 'p22' },
+    'p18': { father: 'p23', mother: 'p6' },
+    // 第五代
+    'p19': { father: 'p14', mother: null },
+  },
+  // Permissions & privacy settings
+  permissions: {
+    visibility: 'private', // 'public' | 'private' | 'invite_only'
+    creator: 'current_user',
+    members: [
+      { userId: 'current_user', role: 'creator', name: '我', joinedAt: '2026-07-01' }
+    ],
+    inviteCode: 'zhang2026',
+    allowExport: true,
+    allowSearch: false
+  }
+};
+
+let selectedPerson = null;
+let addTarget = null;
+
+// ========== UTILITY ==========
+function getPerson(id) {
+  return familyData.persons.find(p => p.id === id);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function closeModal() {
+  document.getElementById('addModal').classList.remove('visible');
+  document.getElementById('addForm').reset();
+}
+
+// ========== THEME SWITCHER ==========
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.body.setAttribute('data-theme', btn.dataset.themeVal);
+    showToast('已切换为「' + btn.textContent + '」主题');
+  });
+});
+
+// ========== PAGE NAV ==========
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page-' + tab.dataset.page).classList.add('active');
+    if (tab.dataset.page === 'map') renderMap();
+    if (tab.dataset.page === 'stats') renderStats();
+    if (tab.dataset.page === 'ancestor') {
+      const rootId = selectedPerson || familyData.tree.root;
+      renderAncestorTree(rootId);
+    }
+  });
+});
+
+// ========== DETAIL TABS ==========
+document.querySelectorAll('.detail-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.detail-tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + tab.dataset.dtab).classList.add('active');
+  });
+});
+
+// ========== MAP FILTERS ==========
+document.querySelectorAll('.map-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMap(btn.dataset.mfilter);
+  });
+});
+
+// Save zhang family data to allFamilies
+allFamilies.zhang = JSON.parse(JSON.stringify(familyData));
+allFamilies.zhang.name = '张氏家族';
+allFamilies.zhang.desc = '湖南衡阳 · 张德厚一脉';
+
+// ========== FAMILY SWITCHER LOGIC ==========
+function toggleFamilyDropdown() {
+  const dd = document.getElementById('familyDropdown');
+  const btn = document.getElementById('familySwitcherBtn');
+  dd.classList.toggle('visible');
+  btn.classList.toggle('open');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const sw = document.getElementById('familySwitcher');
+  if (sw && !sw.contains(e.target)) {
+    document.getElementById('familyDropdown').classList.remove('visible');
+    document.getElementById('familySwitcherBtn').classList.remove('open');
+  }
+});
+
+function switchFamily(key) {
+  if (!allFamilies[key]) return;
+  
+  // Save current family's data before switching
+  allFamilies[currentFamilyKey] = JSON.parse(JSON.stringify(familyData));
+  
+  currentFamilyKey = key;
+  familyData = JSON.parse(JSON.stringify(allFamilies[key]));
+  
+  // Update UI
+  document.getElementById('currentFamilyName').textContent = familyData.name || key;
+  
+  // Update dropdown active state
+  document.querySelectorAll('.family-dropdown-item[data-family]').forEach(item => {
+    item.classList.toggle('active', item.dataset.family === key);
+  });
+  
+  // Close dropdown
+  document.getElementById('familyDropdown').classList.remove('visible');
+  document.getElementById('familySwitcherBtn').classList.remove('open');
+  
+  // Reset state
+  selectedPerson = null;
+  ancestorRootId = null;
+  document.getElementById('detailPanel').style.display = 'none';
+  document.getElementById('ancestorDetailPanel').style.display = 'none';
+  document.getElementById('ancestorContent').innerHTML = `
+    <div class="ancestor-prompt">
+      <div class="prompt-icon">&#x1F50D;</div>
+      <p>在族谱树中点击任意成员，即可追溯其祖先</p>
+      <p class="prompt-hint">支持查看父系、母系或全部祖先链路</p>
+    </div>
+  `;
+  
+  // Re-render
+  renderTree();
+  selectPerson(familyData.tree.root);
+  
+  showToast('已切换到「' + (familyData.name || key) + '」');
+}
+
+function createNewFamily() {
+  document.getElementById('familyDropdown').classList.remove('visible');
+  document.getElementById('familySwitcherBtn').classList.remove('open');
+  
+  const name = prompt('请输入新家谱的名称：', '新家谱');
+  if (!name || !name.trim()) return;
+  
+  const key = 'custom_' + Date.now();
+  const rootId = 'n1';
+  
+  allFamilies[key] = {
+    name: name.trim(),
+    desc: '自定义家谱',
+    persons: [
+      { id: rootId, name: '始祖', gender: 'male', birth: '', birthLoc: '', bio: '', nickname: '', formerNames: [], emoji: '👤', stories: [] }
+    ],
+    relations: [],
+    tree: { root: rootId, children: { [rootId]: { spouse: null, children: [] } } },
+    ancestors: { [rootId]: { father: null, mother: null } }
+  };
+  
+  switchFamily(key);
+  showToast('已创建「' + name.trim() + '」');
+}
+
+// ========== RENDER TREE ==========
+function renderTree() {
+  const canvas = document.getElementById('treeCanvas');
+  const tree = familyData.tree;
+
+  let html = '<svg class="tree-svg" id="treeLines"></svg>';
+
+  // Build levels
+  const levels = [];
+  function buildLevels(personId, depth) {
+    const person = getPerson(personId);
+    if (!person) return;
+    if (!levels[depth]) levels[depth] = [];
+
+    const entry = { person, spouse: null };
+    const nodeData = tree.children[personId];
+    if (nodeData && nodeData.spouse) {
+      entry.spouse = getPerson(nodeData.spouse);
+    }
+    levels[depth].push(entry);
+
+    if (nodeData && nodeData.children.length > 0) {
+      nodeData.children.forEach(cid => buildLevels(cid, depth + 1));
+    }
+  }
+  buildLevels(tree.root, 0);
+
+  levels.forEach((level, li) => {
+    html += '<div class="tree-level">';
+    level.forEach(entry => {
+      if (entry.spouse) {
+        html += '<div class="spouse-group">';
+        html += renderNode(entry.person);
+        html += '<span class="spouse-link">&#x1F48D;</span>';
+        html += renderNode(entry.spouse);
+        html += '</div>';
+      } else {
+        html += renderNode(entry.person);
+      }
+    });
+    html += '</div>';
+  });
+
+  canvas.innerHTML = html;
+
+  requestAnimationFrame(() => drawTreeLines());
+}
+
+function renderNode(person) {
+  const sel = selectedPerson === person.id ? ' selected' : '';
+  let html = '<div class="tree-node' + sel + '" onclick="selectPerson(\'' + person.id + '\')">';
+  html += '<div class="node-avatar">' + person.emoji;
+  // Add button on avatar corner
+  html += '<div class="node-add-btn" onclick="event.stopPropagation();openAddModal(\'' + person.id + '\')" title="添加子女或配偶">+</div>';
+  html += '</div>';
+  html += '<div class="node-name">' + person.name + '</div>';
+  if (person.nickname) {
+    html += '<div class="node-nickname">' + person.nickname + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function drawTreeLines() {
+  const svg = document.getElementById('treeLines');
+  if (!svg) return;
+  const container = document.getElementById('treeCanvas');
+  const rect = container.getBoundingClientRect();
+  svg.setAttribute('width', container.scrollWidth);
+  svg.setAttribute('height', container.scrollHeight);
+  svg.innerHTML = '';
+
+  const tree = familyData.tree;
+
+  function drawLines(personId) {
+    const person = getPerson(personId);
+    const nodeData = tree.children[personId];
+    if (!nodeData || nodeData.children.length === 0) return;
+
+    const parentEl = document.querySelector('[onclick="selectPerson(\'' + personId + '\')"]');
+    if (!parentEl) return;
+
+    nodeData.children.forEach(childId => {
+      const childEl = document.querySelector('[onclick="selectPerson(\'' + childId + '\')"]');
+      if (!childEl) return;
+
+      const pRect = parentEl.getBoundingClientRect();
+      const cRect = childEl.getBoundingClientRect();
+      const oRect = container.getBoundingClientRect();
+
+      const x1 = pRect.left + pRect.width / 2 - oRect.left;
+      const y1 = pRect.bottom - oRect.top;
+      const x2 = cRect.left + cRect.width / 2 - oRect.left;
+      const y2 = cRect.top - oRect.top;
+
+      const midY = (y1 + y2) / 2;
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', 'var(--rule)');
+      path.setAttribute('stroke-width', '2');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+
+      drawLines(childId);
+    });
+  }
+
+  drawLines(tree.root);
+}
+
+// ========== SELECT PERSON ==========
+function selectPerson(id) {
+  selectedPerson = id;
+  renderTree();
+  showDetail(id);
+}
+
+function showDetail(id) {
+  const person = getPerson(id);
+  if (!person) return;
+
+  const panel = document.getElementById('detailPanel');
+  panel.style.display = 'block';
+  panel.classList.add('animate-in');
+  setTimeout(() => panel.classList.remove('animate-in'), 300);
+
+  // Header
+  const header = document.getElementById('detailHeader');
+  let namesHtml = '';
+  if (person.nickname) namesHtml += '<span class="name-tag nick">昵称：' + person.nickname + '</span>';
+  person.formerNames.forEach(fn => {
+    namesHtml += '<span class="name-tag former">曾用名：' + fn + '</span>';
+  });
+
+  header.innerHTML = `
+    <div class="detail-avatar">${person.emoji}</div>
+    <div class="detail-info">
+      <h3>${person.name}</h3>
+      <div class="detail-subtitle">${person.bio || '暂无简介'}</div>
+      <div class="detail-names">${namesHtml}</div>
+    </div>
+  `;
+
+  // Info tab
+  const infoTab = document.getElementById('tab-info');
+  infoTab.innerHTML = `
+    <div class="info-grid">
+      <div class="info-item"><label>性别</label><div class="value">${person.gender === 'male' ? '男' : '女'}</div></div>
+      <div class="info-item"><label>出生年份</label><div class="value">${person.birth || '未知'}</div></div>
+      <div class="info-item"><label>出生地</label><div class="value">${person.birthLoc || '未知'}</div></div>
+      <div class="info-item"><label>离世年份</label><div class="value">${person.death || '在世'}</div></div>
+      ${person.birthLoc ? '<div class="info-item" style="grid-column:span 2"><label>简介</label><div class="value">' + (person.bio || '暂无简介') + '</div></div>' : ''}
+    </div>
+  `;
+
+  // Story tab
+  const storyTab = document.getElementById('tab-story');
+  if (person.stories && person.stories.length > 0) {
+    let timelineHtml = '<div class="timeline">';
+    person.stories.forEach(s => {
+      const dotClass = s.milestone ? ' milestone' : '';
+      timelineHtml += `
+        <div class="timeline-item">
+          <div class="timeline-dot${dotClass}"></div>
+          <div class="timeline-date">${s.date}</div>
+          <div class="timeline-title">${s.title}</div>
+          <div class="timeline-desc">${s.desc}</div>
+          ${s.loc ? '<div class="timeline-location">&#x1F4CD; ' + s.loc + '</div>' : ''}
+        </div>
+      `;
+    });
+    timelineHtml += '</div>';
+    storyTab.innerHTML = timelineHtml;
+  } else {
+    storyTab.innerHTML = '<div class="empty-state"><div class="empty-icon">&#x1F4D6;</div><p>暂无人生故事记录</p></div>';
+  }
+}
+
+// ========== ADD PERSON MODAL ==========
+function openAddModal(parentId) {
+  addTarget = parentId;
+  const parent = getPerson(parentId);
+  document.getElementById('modalTitle').textContent = '为「' + parent.name + '」添加成员';
+  document.getElementById('addModal').classList.add('visible');
+}
+
+function handleAddPerson(e) {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  if (!name) return false;
+
+  const gender = document.getElementById('fGender').value;
+  const relation = document.getElementById('fRelation').value;
+  const nick = document.getElementById('fNick').value.trim();
+  const former = document.getElementById('fFormer').value.trim();
+  const birth = document.getElementById('fBirth').value.trim();
+  const birthLoc = document.getElementById('fBirthLoc').value.trim();
+  const bio = document.getElementById('fBio').value.trim();
+
+  const emojis = EMOJIS[gender];
+  const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+  const newId = 'p' + (familyData.persons.length + 1);
+  const newPerson = {
+    id: newId, name, gender, birth: birth || '', birthLoc: birthLoc || '',
+    bio: bio || '', nickname: nick || '', formerNames: former ? [former] : [],
+    emoji, stories: []
+  };
+
+  familyData.persons.push(newPerson);
+
+  if (relation === 'child') {
+    familyData.tree.children[addTarget].children.push(newId);
+    familyData.relations.push([addTarget, newId, 'parent-child']);
+  } else if (relation === 'spouse') {
+    familyData.tree.children[addTarget].spouse = newId;
+    familyData.relations.push([addTarget, newId, 'spouse']);
+  }
+
+  closeModal();
+  renderTree();
+  showToast('已添加「' + name + '」');
+  return false;
+}
+
+// ========== RENDER MAP ==========
+function renderMap(filter) {
+  filter = filter || 'all';
+  const svg = document.getElementById('mapSvg');
+
+  // China map coordinates for key cities (aligned to simplified outline)
+  const cities = {
+    '湖南衡阳': { x: 455, y: 285 },
+    '湖南长沙': { x: 500, y: 248 },
+    '湖南湘潭': { x: 452, y: 230 },
+    '广东深圳': { x: 508, y: 312 },
+    '北京': { x: 518, y: 102 },
+    '上海': { x: 572, y: 190 },
+    '美国硅谷': { x: 80, y: 160 },
+  };
+
+  // All locations from stories
+  const locMap = {};
+  familyData.persons.forEach(p => {
+    if (p.birthLoc) {
+      if (!locMap[p.birthLoc]) locMap[p.birthLoc] = [];
+      locMap[p.birthLoc].push({ person: p, type: 'birth' });
+    }
+    if (p.stories) {
+      p.stories.forEach(s => {
+        if (s.loc && s.type === 'move') {
+          if (!locMap[s.loc]) locMap[s.loc] = [];
+          locMap[s.loc].push({ person: p, type: 'move', story: s });
+        }
+      });
+    }
+  });
+
+  let svgContent = '';
+
+  // Background
+  svgContent += `<rect x="0" y="0" width="900" height="420" fill="var(--bg-deep)" rx="8"/>`;
+
+  // Simplified China mainland outline (improved shape)
+  svgContent += `<path d="M390,88 C410,72 440,68 470,70 C500,72 530,80 548,95 C562,108 566,128 560,146 C566,165 570,184 564,202 C570,220 574,238 566,256 C558,274 546,292 532,306 C518,320 500,332 480,338 C460,344 440,342 420,334 C400,326 382,312 370,294 C358,276 352,256 354,236 C356,216 364,196 372,176 C380,156 386,136 386,116 C386,106 388,96 390,88 Z" fill="var(--surface)" stroke="var(--rule)" stroke-width="1.5" opacity="0.55"/>`;
+  // Taiwan
+  svgContent += `<path d="M572,232 L580,237 L577,249 L569,244 Z" fill="var(--surface)" stroke="var(--rule)" stroke-width="1" opacity="0.55"/>`;
+  // Hainan
+  svgContent += `<path d="M492,340 L504,343 L500,355 L488,352 Z" fill="var(--surface)" stroke="var(--rule)" stroke-width="1" opacity="0.55"/>`;
+  // Major rivers (decorative)
+  svgContent += `<path d="M420,120 Q440,180 460,240 Q480,280 500,310" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.15"/>`;
+  svgContent += `<path d="M380,200 Q420,210 460,205 Q500,200 540,195" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.12"/>`;
+  // Overseas box
+  svgContent += `<rect x="20" y="110" width="110" height="120" rx="6" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 2" opacity="0.35"/>`;
+  svgContent += `<text x="75" y="175" text-anchor="middle" fill="var(--muted)" font-size="12" opacity="0.5" font-family="var(--font-ui)">海外</text>`;
+
+  // Draw migration paths first (behind markers)
+  if (filter === 'all' || filter === 'mig') {
+    // Collect all migration paths
+    const migrationPaths = [];
+    familyData.persons.forEach(p => {
+      if (p.stories) {
+        let lastLoc = p.birthLoc;
+        p.stories.forEach(s => {
+          if (s.type === 'move' && lastLoc && cities[s.loc] && cities[lastLoc]) {
+            migrationPaths.push({
+              from: cities[lastLoc],
+              to: cities[s.loc],
+              person: p,
+              story: s
+            });
+            lastLoc = s.loc;
+          } else if (s.type === 'move') {
+            lastLoc = s.loc;
+          }
+        });
+      }
+    });
+
+    migrationPaths.forEach(mp => {
+      svgContent += `<line class="migration-path" x1="${mp.from.x}" y1="${mp.from.y}" x2="${mp.to.x}" y2="${mp.to.y}" stroke="var(--accent2)" stroke-width="2" opacity="0.6"/>`;
+      // Arrow
+      const angle = Math.atan2(mp.to.y - mp.from.y, mp.to.x - mp.from.x);
+      const ax = mp.to.x - 12 * Math.cos(angle);
+      const ay = mp.to.y - 12 * Math.sin(angle);
+      svgContent += `<circle cx="${ax}" cy="${ay}" r="4" fill="var(--accent2)" opacity="0.7"/>`;
+    });
+  }
+
+  // Draw markers
+  if (filter === 'all' || filter === 'dist') {
+    const drawnCities = {};
+    Object.keys(locMap).forEach(locName => {
+      if (!cities[locName]) return;
+      const c = cities[locName];
+      if (drawnCities[locName]) return;
+      drawnCities[locName] = true;
+
+      const persons = locMap[locName];
+      const isOrigin = locName === '湖南衡阳';
+      const color = isOrigin ? 'var(--red)' : 'var(--accent)';
+      const size = Math.min(6 + persons.length * 2, 14);
+
+      svgContent += `<g class="map-pin" onclick="showMapTooltip(event, '${locName}', ${JSON.stringify(persons.map(p=>p.person.name)).replace(/"/g, '&quot;')})">`;
+      svgContent += `<circle cx="${c.x}" cy="${c.y}" r="${size}" fill="${color}" opacity="0.2"/>`;
+      svgContent += `<circle cx="${c.x}" cy="${c.y}" r="${Math.max(size * 0.5, 4)}" fill="${color}"/>`;
+      svgContent += `<text x="${c.x}" y="${c.y + size + 14}" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--font-ui)">${locName}</text>`;
+      svgContent += `<text x="${c.x}" y="${c.y + size + 26}" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--font-ui)">${persons.length}人</text>`;
+      svgContent += `</g>`;
+    });
+  }
+
+  svg.innerHTML = svgContent;
+}
+
+function showMapTooltip(event, locName, names) {
+  const tooltip = document.getElementById('mapTooltip');
+  const canvas = document.getElementById('mapCanvas');
+  const rect = canvas.getBoundingClientRect();
+
+  tooltip.innerHTML = `
+    <div class="tip-name">${locName}</div>
+    <div class="tip-loc">${names.join('、')}</div>
+  `;
+
+  const x = event.clientX - rect.left + 10;
+  const y = event.clientY - rect.top - 10;
+  tooltip.style.left = x + 'px';
+  tooltip.style.top = y + 'px';
+  tooltip.classList.add('visible');
+
+  setTimeout(() => tooltip.classList.remove('visible'), 2500);
+}
+
+// ========== RENDER STATS ==========
+function renderStats() {
+  const total = familyData.persons.length;
+  let totalStories = 0;
+  familyData.persons.forEach(p => {
+    totalStories += (p.stories ? p.stories.length : 0);
+  });
+
+  const citySet = new Set();
+  familyData.persons.forEach(p => {
+    if (p.birthLoc) citySet.add(p.birthLoc);
+    if (p.stories) {
+      p.stories.forEach(s => { if (s.loc) citySet.add(s.loc); });
+    }
+  });
+
+  // Count generations
+  const generations = { 0: 0, 1: 0, 2: 0 };
+  const root = familyData.tree.root;
+  generations[0] = 1;
+  if (familyData.tree.children[root]) {
+    generations[1] = familyData.tree.children[root].children.length;
+    familyData.tree.children[root].children.forEach(cid => {
+      if (familyData.tree.children[cid]) {
+        generations[2] += familyData.tree.children[cid].children.length;
+      }
+    });
+  }
+
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statGen').textContent = Object.keys(generations).filter(k => generations[k] > 0).length;
+  document.getElementById('statCities').textContent = citySet.size;
+  document.getElementById('statStories').textContent = totalStories;
+
+  // Gen bars
+  const genNames = ['第一代', '第二代', '第三代'];
+  const maxCount = Math.max(...Object.values(generations));
+  const barsHtml = Object.keys(generations).map((g, i) => {
+    if (generations[g] === 0) return '';
+    const pct = (generations[g] / maxCount * 100).toFixed(0);
+    return `
+      <div class="gen-bar-row">
+        <div class="gen-bar-label">${genNames[i]}</div>
+        <div class="gen-bar-track">
+          <div class="gen-bar-fill" style="width:${pct}%">
+            <span class="gen-bar-count">${generations[g]}人</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('genBars').innerHTML = barsHtml;
+}
+
+// ========== ANCESTOR TREE ==========
+let ancestorRootId = null;
+let ancestorFilter = 'all';
+
+// Ancestor filter buttons
+document.querySelectorAll('.ancestor-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ancestor-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ancestorFilter = btn.dataset.afilter;
+    if (ancestorRootId) renderAncestorTree(ancestorRootId);
+  });
+});
+
+// Ancestor detail tabs
+document.querySelectorAll('[data-dtab="ancestor-info"], [data-dtab="ancestor-story"]').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const parent = tab.closest('.detail-body');
+    parent.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+    parent.querySelectorAll('.detail-tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.dtab).classList.add('active');
+  });
+});
+
+// Get the lineage side ('paternal' or 'maternal') for an ancestor relative to a root person
+function getLineageSide(rootId, ancestorId) {
+  // BFS to find shortest path, tracking which line (father or mother) leads to each ancestor
+  const visited = new Map();
+  const queue = [];
+  
+  const anc = familyData.ancestors[rootId];
+  if (!anc) return null;
+  // Enqueue both parents of root
+  if (anc.father) { queue.push({ personId: anc.father, side: 'paternal' }); }
+  if (anc.mother) { queue.push({ personId: anc.mother, side: 'maternal' }); }
+  visited.set(rootId, null);
+  
+  while (queue.length > 0) {
+    const { personId, side } = queue.shift();
+    if (visited.has(personId)) continue;
+    visited.set(personId, side);
+    
+    if (personId === ancestorId) return side;
+    
+    const pAnc = familyData.ancestors[personId];
+    if (pAnc) {
+      if (pAnc.father && !visited.has(pAnc.father)) {
+        queue.push({ personId: pAnc.father, side: side }); // inherits the lineage side
+      }
+      if (pAnc.mother && !visited.has(pAnc.mother)) {
+        queue.push({ personId: pAnc.mother, side: side }); // inherits the lineage side
+      }
+    }
+  }
+  return visited.get(ancestorId) || null;
+}
+
+// Build ancestor levels (bottom-up)
+function buildAncestorLevels(rootId) {
+  const levels = []; // levels[0] = root, levels[1] = parents, levels[2] = grandparents...
+  const visited = new Set();
+  
+  function traverse(personId, depth) {
+    if (!personId || visited.has(personId)) return;
+    visited.add(personId);
+    
+    const person = getPerson(personId);
+    if (!person) return;
+    
+    if (!levels[depth]) levels[depth] = [];
+    levels[depth].push({
+      person,
+      lineage: getLineageSide(rootId, personId)
+    });
+    
+    const anc = familyData.ancestors[personId];
+    if (anc) {
+      traverse(anc.father, depth + 1);
+      traverse(anc.mother, depth + 1);
+    }
+  }
+  
+  traverse(rootId, 0);
+  return levels;
+}
+
+function renderAncestorTree(rootId) {
+  ancestorRootId = rootId;
+  const root = getPerson(rootId);
+  if (!root) return;
+  
+  const content = document.getElementById('ancestorContent');
+  const levels = buildAncestorLevels(rootId);
+  
+  if (levels.length <= 1) {
+    content.innerHTML = `
+      <div class="ancestor-prompt">
+        <div class="prompt-icon">&#x1F4DC;</div>
+        <p>${root.name} 暂无已记录的祖先信息</p>
+        <p class="prompt-hint">可为其添加父系或母系祖先</p>
+      </div>
+    `;
+    return;
+  }
+  
+  const genLabels = ['本人', '父母', '祖父母', '曾祖父母', '高祖父母', '天祖父母', '烈祖父母'];
+  
+  let html = `
+    <div style="text-align:center;padding-top:0.5rem;">
+      <div class="ancestor-root-badge">
+        <span class="badge-emoji">${root.emoji}</span>
+        以「${root.name}」为起点追溯祖先
+      </div>
+    </div>
+    <div class="ancestor-tree-wrap">
+      <div class="ancestor-tree-inner" id="ancestorTreeInner">
+        <svg class="tree-svg" id="ancestorTreeLines"></svg>
+  `;
+  
+  // Render levels from top (oldest) to bottom (self)
+  const reversedLevels = [...levels].reverse();
+  
+  reversedLevels.forEach((level, li) => {
+    const actualDepth = levels.length - 1 - li;
+    const label = genLabels[actualDepth] || ('第' + (actualDepth + 1) + '代祖先');
+    
+    html += `<div class="tree-level" style="position:relative;">`;
+    html += `<div class="gen-label">${label}</div>`;
+    
+    level.forEach(entry => {
+      const isSelf = entry.person.id === rootId;
+      const isPaternal = entry.lineage === 'paternal';
+      const isMaternal = entry.lineage === 'maternal';
+      
+      let classes = 'tree-node';
+      if (isSelf) classes += ' ancestor-self';
+      else if (isPaternal) classes += ' ancestor-paternal';
+      else if (isMaternal) classes += ' ancestor-maternal';
+      
+      // Apply filter dimming
+      if (ancestorFilter === 'paternal' && !isSelf && !isPaternal) classes += ' dimmed';
+      if (ancestorFilter === 'maternal' && !isSelf && !isMaternal) classes += ' dimmed';
+      
+      html += `<div class="${classes}" 
+        data-ancestor-id="${entry.person.id}"
+        data-lineage="${entry.lineage || 'self'}"
+        onclick="selectAncestorPerson('${entry.person.id}', '${rootId}')">`;
+      html += `<div class="node-avatar">${entry.person.emoji}</div>`;
+      html += `<div class="node-name">${entry.person.name}</div>`;
+      if (entry.person.nickname) {
+        html += `<div class="node-nickname">${entry.person.nickname}</div>`;
+      }
+      // Show lineage tag
+      if (!isSelf && entry.lineage) {
+        const tagColor = entry.lineage === 'paternal' ? 'var(--accent2)' : 'var(--red)';
+        const tagBg = entry.lineage === 'paternal' ? 'rgba(46,93,58,0.1)' : 'rgba(196,26,26,0.1)';
+        const tagText = entry.lineage === 'paternal' ? '父' : '母';
+        html += `<div style="font-size:0.62rem;color:${tagColor};background:${tagBg};padding:1px 6px;border-radius:99px;margin-top:2px;">${tagText}系</div>`;
+      }
+      html += `</div>`;
+    });
+    
+    html += `</div>`;
+  });
+  
+  html += `</div></div>`;
+  content.innerHTML = html;
+  
+  // Draw ancestor tree lines
+  requestAnimationFrame(() => drawAncestorLines(rootId, reversedLevels, levels.length));
+  
+  // Auto select root in ancestor detail
+  selectAncestorPerson(rootId, rootId);
+}
+
+function drawAncestorLines(rootId, reversedLevels, totalLevels) {
+  const svg = document.getElementById('ancestorTreeLines');
+  if (!svg) return;
+  const container = document.getElementById('ancestorTreeInner');
+  if (!container) return;
+  
+  svg.setAttribute('width', container.scrollWidth);
+  svg.setAttribute('height', container.scrollHeight);
+  svg.innerHTML = '';
+  
+  // Draw lines from each node to its parent (above it in the reversed array)
+  reversedLevels.forEach((level, li) => {
+    if (li === 0) return; // Top level has no parents above
+    
+    level.forEach(entry => {
+      const personId = entry.person.id;
+      const anc = familyData.ancestors[personId];
+      if (!anc) return;
+      
+      // Find father and mother in the level above
+      const fatherData = anc.father ? getPerson(anc.father) : null;
+      const motherData = anc.mother ? getPerson(anc.mother) : null;
+      
+      const childEl = container.querySelector(`[data-ancestor-id="${personId}"]`);
+      if (!childEl) return;
+      
+      const cRect = childEl.getBoundingClientRect();
+      const oRect = container.getBoundingClientRect();
+      const cx = cRect.left + cRect.width / 2 - oRect.left;
+      const cy = cRect.top - oRect.top; // Top of child
+      
+      [anc.father, anc.mother].forEach((parentId, pi) => {
+        if (!parentId) return;
+        const parentEl = container.querySelector(`[data-ancestor-id="${parentId}"]`);
+        if (!parentEl) return;
+        
+        const pRect = parentEl.getBoundingClientRect();
+        const px = pRect.left + pRect.width / 2 - oRect.left;
+        const py = pRect.bottom - oRect.top; // Bottom of parent
+        
+        const midY = (py + cy) / 2;
+        const side = pi === 0 ? 'paternal' : 'maternal';
+        
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${px} ${py} L ${px} ${midY} L ${cx} ${midY} L ${cx} ${cy}`);
+        path.setAttribute('fill', 'none');
+        
+        if (ancestorFilter === 'all') {
+          // Color by lineage
+          const parentLineage = getLineageSide(rootId, parentId);
+          path.setAttribute('stroke', parentLineage === 'maternal' ? 'var(--red)' : 'var(--accent2)');
+          path.setAttribute('stroke-width', '2');
+        } else {
+          path.setAttribute('stroke', ancestorFilter === 'paternal' ? 'var(--accent2)' : 'var(--red)');
+          path.setAttribute('stroke-width', '2');
+        }
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('opacity', '0.7');
+        
+        svg.appendChild(path);
+      });
+    });
+  });
+}
+
+function selectAncestorPerson(id, rootId) {
+  // Update visual selection in ancestor tree
+  document.querySelectorAll('#ancestorTreeInner .tree-node').forEach(n => {
+    n.classList.remove('selected');
+    if (n.dataset.ancestorId === id) n.classList.add('selected');
+  });
+  
+  // Show detail
+  const person = getPerson(id);
+  if (!person) return;
+  
+  const panel = document.getElementById('ancestorDetailPanel');
+  panel.style.display = 'block';
+  panel.classList.add('animate-in');
+  setTimeout(() => panel.classList.remove('animate-in'), 300);
+  
+  const header = document.getElementById('ancestorDetailHeader');
+  let namesHtml = '';
+  if (person.nickname) namesHtml += '<span class="name-tag nick">昵称：' + person.nickname + '</span>';
+  person.formerNames.forEach(fn => {
+    namesHtml += '<span class="name-tag former">曾用名：' + fn + '</span>';
+  });
+  
+  header.innerHTML = `
+    <div class="detail-avatar">${person.emoji}</div>
+    <div class="detail-info">
+      <h3>${person.name}</h3>
+      <div class="detail-subtitle">${person.bio || '暂无简介'}</div>
+      <div class="detail-names">${namesHtml}</div>
+    </div>
+  `;
+  
+  document.getElementById('tab-ancestor-info').innerHTML = `
+    <div class="info-grid">
+      <div class="info-item"><label>性别</label><div class="value">${person.gender === 'male' ? '男' : '女'}</div></div>
+      <div class="info-item"><label>出生年份</label><div class="value">${person.birth || '未知'}</div></div>
+      <div class="info-item"><label>出生地</label><div class="value">${person.birthLoc || '未知'}</div></div>
+      <div class="info-item"><label>离世年份</label><div class="value">${person.death || '在世'}</div></div>
+    </div>
+  `;
+  
+  if (person.stories && person.stories.length > 0) {
+    let tl = '<div class="timeline">';
+    person.stories.forEach(s => {
+      tl += `
+        <div class="timeline-item">
+          <div class="timeline-dot${s.milestone ? ' milestone' : ''}"></div>
+          <div class="timeline-date">${s.date}</div>
+          <div class="timeline-title">${s.title}</div>
+          <div class="timeline-desc">${s.desc}</div>
+          ${s.loc ? '<div class="timeline-location">&#x1F4CD; ' + s.loc + '</div>' : ''}
+        </div>
+      `;
+    });
+    tl += '</div>';
+    document.getElementById('tab-ancestor-story').innerHTML = tl;
+  } else {
+    document.getElementById('tab-ancestor-story').innerHTML = '<div class="empty-state"><div class="empty-icon">&#x1F4D6;</div><p>暂无人生故事记录</p></div>';
+  }
+}
+
+// Override selectPerson to also update ancestor tree
+const _origSelectPerson = selectPerson;
+selectPerson = function(id) {
+  _origSelectPerson(id);
+  // If ancestor page is active, also render ancestor tree
+  const ancestorPage = document.getElementById('page-ancestor');
+  if (ancestorPage && ancestorPage.classList.contains('active')) {
+    renderAncestorTree(id);
+  }
+};
+
+// Add "追溯祖先" button in tree page nodes
+function openAddAncestorModal(personId) {
+  // Navigate to ancestor page with this person as root
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-page="ancestor"]').classList.add('active');
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('page-ancestor').classList.add('active');
+  renderAncestorTree(personId);
+  showToast('正在追溯「' + getPerson(personId).name + '」的祖先');
+}
+
+// ========== SETTINGS & PERMISSIONS ==========
+function openSettings() {
+  const overlay = document.getElementById('settingsOverlay');
+  overlay.classList.add('visible');
+  renderSettings();
+}
+
+function closeSettings() {
+  document.getElementById('settingsOverlay').classList.remove('visible');
+}
+
+function renderSettings() {
+  const perms = familyData.permissions || {};
+  const vis = perms.visibility || 'private';
+
+  // Update selected visibility option
+  document.querySelectorAll('.privacy-option').forEach(opt => {
+    opt.classList.toggle('selected', opt.dataset.vis === vis);
+  });
+
+  // Show/hide invite section based on visibility
+  const inviteSection = document.getElementById('inviteSection');
+  if (vis === 'private') {
+    inviteSection.style.display = 'none';
+  } else {
+    inviteSection.style.display = 'block';
+    document.getElementById('inviteCodeInput').value = perms.inviteCode || '';
+  }
+
+  renderMemberList();
+}
+
+function setVisibility(vis) {
+  if (!familyData.permissions) {
+    familyData.permissions = {
+      visibility: 'private',
+      creator: 'current_user',
+      members: [{ userId: 'current_user', role: 'creator', name: '我', joinedAt: '2026-07-01' }],
+      inviteCode: currentFamilyKey + '2026',
+      allowExport: true,
+      allowSearch: false
+    };
+  }
+  familyData.permissions.visibility = vis;
+
+  // Generate invite code if not exists and not private
+  if (vis !== 'private' && !familyData.permissions.inviteCode) {
+    familyData.permissions.inviteCode = currentFamilyKey + '_' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  }
+
+  renderSettings();
+  showToast('可见性已设置为「' + (vis === 'private' ? '私密' : vis === 'invite_only' ? '邀请制' : '公开') + '」');
+}
+
+function renderMemberList() {
+  const perms = familyData.permissions || {};
+  const members = perms.members || [];
+  const container = document.getElementById('memberList');
+
+  if (members.length === 0) {
+    container.innerHTML = '<div style="color:var(--muted);font-size:0.85rem;padding:0.5rem 0;">暂无成员</div>';
+    return;
+  }
+
+  let html = '';
+  members.forEach(m => {
+    const roleLabel = m.role === 'creator' ? '创建者' : m.role === 'editor' ? '编辑者' : '浏览者';
+    const roleClass = m.role === 'creator' ? 'creator' : m.role === 'editor' ? 'editor' : 'viewer';
+    html += `
+      <div class="member-item">
+        <div class="mi-avatar">&#x1F464;</div>
+        <div class="mi-info">
+          <div class="mi-name">${m.name || '未知用户'}</div>
+          <div class="mi-role">${m.joinedAt || ''} 加入</div>
+        </div>
+        <span class="mi-role-tag ${roleClass}">${roleLabel}</span>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function copyInviteLink() {
+  const perms = familyData.permissions || {};
+  const code = perms.inviteCode || '';
+  if (!code) {
+    showToast('暂无邀请码');
+    return;
+  }
+  const link = 'https://genmai.app/invite/' + code;
+
+  // Try clipboard API
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(() => {
+      showToast('邀请链接已复制');
+    }).catch(() => {
+      fallbackCopy(link);
+    });
+  } else {
+    fallbackCopy(link);
+  }
+}
+
+function fallbackCopy(text) {
+  const input = document.createElement('input');
+  input.value = text;
+  document.body.appendChild(input);
+  input.select();
+  try {
+    document.execCommand('copy');
+    showToast('邀请链接已复制');
+  } catch (err) {
+    showToast('复制失败，请手动复制');
+  }
+  document.body.removeChild(input);
+}
+
+// ========== INIT ==========
+function init() {
+  renderTree();
+  // Auto select root
+  selectPerson(familyData.tree.root);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+window.addEventListener('resize', () => {
+  requestAnimationFrame(() => drawTreeLines());
+});
+</script>
+
+</body>
+</html>
