@@ -1689,6 +1689,517 @@ h1, h2, h3, h4 { font-family: var(--heading-style); }
 /* Lineage path indicator */
 .lineage-path-paternal { stroke: var(--accent2) !important; stroke-width: 2.5 !important; }
 .lineage-path-maternal { stroke: var(--red) !important; stroke-width: 2.5 !important; }
+
+/* ========== POSTER PAGE ========== */
+.poster-view {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.poster-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.poster-header h2 {
+  font-family: var(--heading-style);
+  font-size: 28px;
+  color: var(--ink);
+  margin-bottom: 6px;
+  letter-spacing: 4px;
+}
+.poster-subtitle {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Privacy Selector */
+.privacy-selector {
+  margin-bottom: 24px;
+}
+.privacy-title {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-family: var(--font-ui);
+}
+.privacy-options {
+  display: flex;
+  gap: 10px;
+}
+.privacy-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-ui);
+}
+.privacy-btn:hover {
+  border-color: var(--muted);
+}
+.privacy-btn.active {
+  border-color: var(--accent);
+  background: var(--surface2);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.pv-icon { font-size: 20px; }
+.pv-name { font-size: 13px; font-weight: bold; color: var(--ink); }
+.pv-desc { font-size: 11px; color: var(--muted); }
+
+/* Poster Templates */
+.poster-templates {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+  margin-bottom: 24px;
+  -webkit-overflow-scrolling: touch;
+}
+.poster-templates::-webkit-scrollbar { height: 4px; }
+.poster-templates::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+.pt-item {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-ui);
+  min-width: 80px;
+}
+.pt-item:hover { border-color: var(--muted); }
+.pt-item.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.pt-item.active .pt-name { color: #fff; }
+.pt-icon { font-size: 22px; }
+.pt-name { font-size: 12px; color: var(--ink); }
+
+/* Poster Preview Area */
+.poster-preview-area {
+  margin-bottom: 24px;
+}
+.poster-canvas-wrap {
+  display: flex;
+  justify-content: center;
+}
+.poster-card-rendered {
+  width: 375px;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--shadow-heavy);
+}
+
+/* Poster Actions */
+.poster-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.pa-btn {
+  padding: 12px 28px;
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--ink);
+}
+.pa-btn:hover { border-color: var(--muted); background: var(--surface2); }
+.pa-save {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.pa-save:hover { background: var(--accent-light); border-color: var(--accent-light); }
+
+/* ========== POSTER CARD STYLES (pc- prefix) ========== */
+
+/* --- Archive Poster --- */
+.pc-archive {
+  background: linear-gradient(160deg, var(--ink) 0%, var(--ink-light) 100%);
+  padding: 32px 28px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-ui);
+}
+.pc-archive::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(184, 134, 11, 0.12);
+}
+.pc-archive::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(139, 37, 0, 0.1);
+}
+.pc-archive-top {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 20px;
+  position: relative;
+}
+.pc-archive-surname {
+  font-family: var(--heading-style);
+  font-size: 64px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  letter-spacing: 8px;
+  position: relative;
+}
+.pc-archive-origin {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 28px;
+  position: relative;
+}
+.pc-archive-stats {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.pc-archive-stat {
+  text-align: center;
+  flex: 1;
+}
+.pc-archive-stat-num {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--gold-light);
+  display: block;
+}
+.pc-archive-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+}
+.pc-archive-divider {
+  width: 1px;
+  background: rgba(255,255,255,0.15);
+  margin: 8px 0;
+}
+.pc-archive-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+  position: relative;
+}
+.pc-archive-footer-text {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 2px;
+}
+
+/* --- Bloodline Poster --- */
+.pc-bloodline {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--ink);
+}
+.pc-bloodline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent2));
+}
+.pc-bloodline-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+.pc-bloodline-name {
+  font-family: var(--heading-style);
+  font-size: 40px;
+  font-weight: bold;
+  color: var(--ink);
+  margin-bottom: 6px;
+  letter-spacing: 4px;
+}
+.pc-bloodline-gen {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.pc-bloodline-divider {
+  height: 1px;
+  background: var(--rule);
+  margin: 20px 0;
+}
+.pc-bloodline-motto-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+.pc-bloodline-motto {
+  font-family: var(--heading-style);
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.8;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
+.pc-bloodline-footer {
+  margin-top: 24px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* --- Map Poster --- */
+.pc-map {
+  background: var(--surface);
+  padding: 32px 28px;
+  font-family: var(--font-ui);
+  color: var(--ink);
+}
+.pc-map-title {
+  font-family: var(--heading-style);
+  font-size: 24px;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+}
+.pc-map-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.pc-map-list {
+  margin-bottom: 20px;
+}
+.pc-map-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.pc-map-row:last-child { border-bottom: none; }
+.pc-map-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+.pc-map-city {
+  flex: 1;
+  font-size: 15px;
+  color: var(--ink);
+}
+.pc-map-count {
+  font-size: 14px;
+  color: var(--muted);
+  margin-left: 8px;
+}
+.pc-map-total {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+}
+.pc-map-total strong {
+  color: var(--accent);
+  font-size: 22px;
+}
+
+/* --- Superlatives Poster --- */
+.pc-superlatives {
+  background: linear-gradient(145deg, #FFF8F0 0%, #FEF0E0 50%, #FFF0E6 100%);
+  padding: 32px 28px;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.pc-superlatives::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(139, 37, 0, 0.06);
+}
+.pc-superlatives-title {
+  font-family: var(--heading-style);
+  font-size: 24px;
+  color: var(--accent);
+  margin-bottom: 24px;
+  letter-spacing: 3px;
+  text-align: center;
+  position: relative;
+}
+.pc-superlatives-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  position: relative;
+}
+.pc-superlatives-item:last-child { margin-bottom: 0; }
+.pc-sp-emoji {
+  font-size: 28px;
+  margin-right: 14px;
+  flex-shrink: 0;
+  width: 40px;
+  text-align: center;
+}
+.pc-sp-body { flex: 1; }
+.pc-sp-label {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.pc-sp-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.pc-superlatives-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  position: relative;
+}
+
+/* --- Timeline Poster --- */
+.pc-timeline {
+  background: linear-gradient(160deg, var(--ink) 0%, #1a1a2e 100%);
+  padding: 32px 28px;
+  color: #fff;
+  font-family: var(--font-ui);
+  position: relative;
+  overflow: hidden;
+}
+.pc-timeline::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(46, 93, 58, 0.15);
+}
+.pc-timeline-title {
+  font-family: var(--heading-style);
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 28px;
+  letter-spacing: 3px;
+  text-align: center;
+  position: relative;
+}
+.pc-timeline-axis {
+  position: relative;
+  padding: 8px 0;
+}
+.pc-timeline-axis::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: rgba(255,255,255,0.15);
+}
+.pc-timeline-nodes {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.pc-tl-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.pc-tl-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--gold-light);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+.pc-tl-year {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+.pc-tl-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  max-width: 60px;
+  line-height: 1.3;
+}
+.pc-timeline-summary {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+  position: relative;
+}
+.pc-tl-summary-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+.pc-tl-summary-text strong {
+  color: var(--gold-light);
+  font-size: 18px;
+}
 </style>
 </head>
 <body data-theme="chinese">
@@ -1756,6 +2267,7 @@ h1, h2, h3, h4 { font-family: var(--heading-style); }
     <button class="nav-tab" data-page="map">迁徙地图</button>
     <button class="nav-tab" data-page="stats">家族统计</button>
     <button class="nav-tab" data-page="customize">实体定制</button>
+    <button class="nav-tab" data-page="poster">分享海报</button>
   </nav>
 </header>
 
@@ -1958,6 +2470,73 @@ h1, h2, h3, h4 { font-family: var(--heading-style); }
       </div>
       <div class="cc-hours">
         <text>服务时间：周一至周六 09:00 - 18:00</text>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== POSTER PAGE ===== -->
+  <div class="page-section" id="page-poster">
+    <div class="poster-view">
+      <div class="poster-header">
+        <h2>分享海报</h2>
+        <p class="poster-subtitle">生成精美海报，分享你的家族故事</p>
+      </div>
+      <!-- 隐私层级选择器 -->
+      <div class="privacy-selector">
+        <div class="privacy-title">隐私级别</div>
+        <div class="privacy-options">
+          <button class="privacy-btn" data-level="safe" onclick="setPosterPrivacy('safe')">
+            <span class="pv-icon">🔒</span>
+            <span class="pv-name">保守</span>
+            <span class="pv-desc">仅聚合数据</span>
+          </button>
+          <button class="privacy-btn active" data-level="standard" onclick="setPosterPrivacy('standard')">
+            <span class="pv-icon">🛡️</span>
+            <span class="pv-name">标准</span>
+            <span class="pv-desc">脱敏姓名</span>
+          </button>
+          <button class="privacy-btn" data-level="open" onclick="setPosterPrivacy('open')">
+            <span class="pv-icon">🌐</span>
+            <span class="pv-name">开放</span>
+            <span class="pv-desc">完整展示</span>
+          </button>
+        </div>
+      </div>
+      <!-- 海报模板选择 -->
+      <div class="poster-templates">
+        <div class="pt-item active" data-template="archive" onclick="selectPosterTemplate('archive')">
+          <div class="pt-icon">📜</div>
+          <div class="pt-name">家族档案</div>
+        </div>
+        <div class="pt-item" data-template="bloodline" onclick="selectPosterTemplate('bloodline')">
+          <div class="pt-icon">🩸</div>
+          <div class="pt-name">血脉传承</div>
+        </div>
+        <div class="pt-item" data-template="map" onclick="selectPosterTemplate('map')">
+          <div class="pt-icon">🗺️</div>
+          <div class="pt-name">族人分布</div>
+        </div>
+        <div class="pt-item" data-template="superlatives" onclick="selectPosterTemplate('superlatives')">
+          <div class="pt-icon">🏆</div>
+          <div class="pt-name">家族之最</div>
+        </div>
+        <div class="pt-item" data-template="timeline" onclick="selectPosterTemplate('timeline')">
+          <div class="pt-icon">⏳</div>
+          <div class="pt-name">年代穿越</div>
+        </div>
+      </div>
+      <!-- 海报预览区域 -->
+      <div class="poster-preview-area">
+        <div class="poster-canvas-wrap">
+          <div class="poster-card-rendered" id="posterRender">
+            <!-- 由JS动态渲染 -->
+          </div>
+        </div>
+      </div>
+      <!-- 操作按钮 -->
+      <div class="poster-actions">
+        <button class="pa-btn pa-refresh" onclick="refreshPoster()">🔄 换一张</button>
+        <button class="pa-btn pa-save" onclick="savePoster()">💾 保存海报</button>
       </div>
     </div>
   </div>
@@ -2561,6 +3140,7 @@ document.querySelectorAll('.nav-tab').forEach(tab => {
       const rootId = selectedPerson || familyData.tree.root;
       renderAncestorTree(rootId);
     }
+    if (tab.dataset.page === 'poster') renderPoster();
   });
 });
 
@@ -3533,6 +4113,506 @@ document.addEventListener('DOMContentLoaded', init);
 window.addEventListener('resize', () => {
   requestAnimationFrame(() => drawTreeLines());
 });
+
+// ========== POSTER GENERATION ==========
+let posterPrivacy = 'standard';
+let posterTemplate = 'archive';
+
+// ---- Poster privacy helpers ----
+function getFamilySurname() {
+  const root = getPerson(familyData.tree.root);
+  if (!root) return '氏';
+  return root.name.charAt(0);
+}
+
+// BFS to compute generation (depth) for each person in tree
+function computeGenerations() {
+  const genMap = {};
+  const queue = [{ id: familyData.tree.root, gen: 0 }];
+  genMap[familyData.tree.root] = 0;
+  while (queue.length) {
+    const { id, gen } = queue.shift();
+    const node = familyData.tree.children[id];
+    if (node && node.children) {
+      node.children.forEach(cid => {
+        genMap[cid] = gen + 1;
+        queue.push({ id: cid, gen: gen + 1 });
+      });
+    }
+  }
+  return genMap;
+}
+
+function getGenerationCount() {
+  const genMap = computeGenerations();
+  let maxGen = 0;
+  for (const k in genMap) {
+    if (genMap[k] > maxGen) maxGen = genMap[k];
+  }
+  return maxGen + 1;
+}
+
+function getTreePersonCount() {
+  const genMap = computeGenerations();
+  return Object.keys(genMap).length;
+}
+
+// Collect all birth locations and count
+function getBirthLocAggregation() {
+  const genMap = computeGenerations();
+  const locMap = {};
+  familyData.persons.forEach(p => {
+    if (p.birthLoc) {
+      const loc = p.birthLoc.replace(/^(湖南|广东|浙江|北京|上海|福建)/, '').replace(/^(省|市|区|县)/, '');
+      locMap[p.birthLoc] = (locMap[p.birthLoc] || 0) + 1;
+    }
+  });
+  return locMap;
+}
+
+function getCityCount() {
+  const locMap = getBirthLocAggregation();
+  return Object.keys(locMap).length;
+}
+
+// Get all unique birth locations sorted by count
+function getSortedBirthLocs() {
+  const locMap = getBirthLocAggregation();
+  return Object.entries(locMap).sort((a, b) => b[1] - a[1]);
+}
+
+// Get move stories from all persons
+function getMoveStories() {
+  const moves = [];
+  const genMap = computeGenerations();
+  familyData.persons.forEach(p => {
+    if (p.stories) {
+      p.stories.forEach(s => {
+        if (s.type === 'move' && s.loc && s.date) {
+          moves.push({ person: p, story: s, gen: genMap[p.id] !== undefined ? genMap[p.id] : -1 });
+        }
+      });
+    }
+  });
+  moves.sort((a, b) => {
+    const yA = parseInt(a.story.date) || 0;
+    const yB = parseInt(b.story.date) || 0;
+    return yA - yB;
+  });
+  return moves;
+}
+
+// Privacy-safe name display
+function privacyName(person, genMap) {
+  if (posterPrivacy === 'safe') {
+    const gen = genMap[person.id];
+    if (gen !== undefined) {
+      return '第' + (gen + 1) + '代后人';
+    }
+    return person.emoji || '👤';
+  }
+  if (posterPrivacy === 'standard') {
+    // Deceased 3+ generations ago: show full name
+    if (person.death) {
+      const gen = genMap[person.id];
+      const totalGens = getGenerationCount();
+      if (gen !== undefined && (totalGens - gen) >= 3) {
+        return person.name;
+      }
+    }
+    // Living: surname + generation
+    const surname = person.name.charAt(0);
+    const gen = genMap[person.id];
+    const genLabels = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+    if (gen !== undefined) {
+      return surname + ' · 第' + genLabels[gen] + '代';
+    }
+    return surname + ' · 后人';
+  }
+  // open: full name
+  return person.name;
+}
+
+// Find "oldest" person (longest lifespan)
+function findOldest() {
+  let oldest = null;
+  let maxAge = 0;
+  familyData.persons.forEach(p => {
+    if (p.birth && p.death) {
+      const age = parseInt(p.death) - parseInt(p.birth);
+      if (age > maxAge) {
+        maxAge = age;
+        oldest = p;
+      }
+    }
+  });
+  return { person: oldest, age: maxAge };
+}
+
+// Find "furthest traveler" (move type with furthest distance - heuristic by loc name difference)
+function findFurthestTraveler() {
+  let furthest = null;
+  let maxDist = 0;
+  familyData.persons.forEach(p => {
+    if (p.stories) {
+      p.stories.forEach(s => {
+        if (s.type === 'move' && s.loc) {
+          // Simple heuristic: longer loc string or overseas
+          let dist = s.loc.length;
+          if (s.loc.includes('美国') || s.loc.includes('海外')) dist += 50;
+          if (dist > maxDist) {
+            maxDist = dist;
+            furthest = { person: p, story: s, loc: s.loc };
+          }
+        }
+      });
+    }
+  });
+  return furthest;
+}
+
+// Find "most prolific branch" (person with most children)
+function findMostChildren() {
+  let best = null;
+  let maxC = 0;
+  const genMap = computeGenerations();
+  for (const id in familyData.tree.children) {
+    const node = familyData.tree.children[id];
+    if (node && node.children) {
+      if (node.children.length > maxC) {
+        maxC = node.children.length;
+        best = getPerson(id);
+      }
+    }
+  }
+  return { person: best, count: maxC };
+}
+
+// Find earliest birth year
+function getEarliestYear() {
+  let earliest = Infinity;
+  familyData.persons.forEach(p => {
+    if (p.birth) {
+      const y = parseInt(p.birth);
+      if (y < earliest) earliest = y;
+    }
+  });
+  return earliest === Infinity ? '?' : earliest;
+}
+
+function getLatestYear() {
+  let latest = 0;
+  familyData.persons.forEach(p => {
+    if (p.birth) {
+      const y = parseInt(p.birth);
+      if (y > latest) latest = y;
+    }
+  });
+  return latest || '?';
+}
+
+// Get earliest birth location
+function getOriginLoc() {
+  const root = getPerson(familyData.tree.root);
+  return root ? root.birthLoc : '';
+}
+
+// Get a random motto/family saying
+function getFamilyMotto() {
+  const mottos = [
+    '耕读传家，勤俭立业',
+    '积善之家，必有余庆',
+    '诗书继世，忠厚传家',
+    '家和万事兴，人勤百业旺',
+    '敦亲睦族，尊师重道',
+    '勤劳为本，诚信立身'
+  ];
+  return mottos[Math.floor(Math.random() * mottos.length)];
+}
+
+// ---- Poster UI controls ----
+function setPosterPrivacy(level) {
+  posterPrivacy = level;
+  document.querySelectorAll('.privacy-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.level === level);
+  });
+  renderPoster();
+}
+
+function selectPosterTemplate(type) {
+  posterTemplate = type;
+  document.querySelectorAll('.pt-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.template === type);
+  });
+  renderPoster();
+}
+
+function refreshPoster() {
+  renderPoster();
+  showToast('海报已刷新');
+}
+
+function savePoster() {
+  // Demo: use html2canvas if available, otherwise alert
+  if (typeof html2canvas !== 'undefined') {
+    const target = document.getElementById('posterRender');
+    html2canvas(target, { scale: 2, useCORS: true }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'family-poster.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('海报已保存');
+    }).catch(() => {
+      showToast('海报已生成（请长按保存）');
+    });
+  } else {
+    showToast('海报已生成（可截图保存）');
+  }
+}
+
+// ---- Main render dispatcher ----
+function renderPoster() {
+  const el = document.getElementById('posterRender');
+  if (!el) return;
+  switch (posterTemplate) {
+    case 'archive': renderArchivePoster(el); break;
+    case 'bloodline': renderBloodlinePoster(el); break;
+    case 'map': renderMapPoster(el); break;
+    case 'superlatives': renderSuperlativesPoster(el); break;
+    case 'timeline': renderTimelinePoster(el); break;
+    default: renderArchivePoster(el);
+  }
+}
+
+// ---- Render: Archive Poster ----
+function renderArchivePoster(el) {
+  const surname = getFamilySurname();
+  const gens = getGenerationCount();
+  const total = getTreePersonCount();
+  const cities = getCityCount();
+  const origin = getOriginLoc();
+
+  el.innerHTML = `
+    <div class="pc-archive">
+      <div class="pc-archive-top">根脉 · 家族档案</div>
+      <div class="pc-archive-surname">${surname}</div>
+      <div class="pc-archive-origin">${origin || '源远流长'}</div>
+      <div class="pc-archive-stats">
+        <div class="pc-archive-stat">
+          <span class="pc-archive-stat-num">${gens}</span>
+          <span class="pc-archive-stat-label">代人</span>
+        </div>
+        <div class="pc-archive-divider"></div>
+        <div class="pc-archive-stat">
+          <span class="pc-archive-stat-num">${total}</span>
+          <span class="pc-archive-stat-label">位族人</span>
+        </div>
+        <div class="pc-archive-divider"></div>
+        <div class="pc-archive-stat">
+          <span class="pc-archive-stat-num">${cities}</span>
+          <span class="pc-archive-stat-label">座城市</span>
+        </div>
+      </div>
+      <div class="pc-archive-footer">
+        <span class="pc-archive-footer-text">根脉 APP · 记录传承</span>
+      </div>
+    </div>
+  `;
+}
+
+// ---- Render: Bloodline Poster ----
+function renderBloodlinePoster(el) {
+  const genMap = computeGenerations();
+  const gens = getGenerationCount();
+  const genLabels = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  // Pick a random person from a middle generation for the "bloodline" showcase
+  const allGenIds = Object.keys(genMap);
+  const midGens = allGenIds.filter(id => genMap[id] > 0 && genMap[id] < gens - 1);
+  const showcaseId = midGens.length ? midGens[Math.floor(Math.random() * midGens.length)] : familyData.tree.root;
+  const showcase = getPerson(showcaseId);
+  const showGen = genMap[showcaseId];
+  const displayName = privacyName(showcase, genMap);
+
+  const motto = getFamilyMotto();
+
+  el.innerHTML = `
+    <div class="pc-bloodline">
+      <div class="pc-bloodline-badge">第${genLabels[showGen] || showGen + 1}代传人</div>
+      <div class="pc-bloodline-name">${displayName}</div>
+      <div class="pc-bloodline-gen">${getFamilySurname()}氏家族 · 第${genLabels[showGen] || showGen + 1}代</div>
+      <div class="pc-bloodline-divider"></div>
+      <div class="pc-bloodline-motto-label">家训</div>
+      <div class="pc-bloodline-motto">${motto}</div>
+      <div class="pc-bloodline-footer">根脉 · 家族传承</div>
+    </div>
+  `;
+}
+
+// ---- Render: Map Poster ----
+function renderMapPoster(el) {
+  const locs = getSortedBirthLocs();
+  const total = locs.reduce((s, e) => s + e[1], 0);
+  let listHtml = '';
+  locs.forEach(([loc, count]) => {
+    listHtml += `
+      <div class="pc-map-row">
+        <div class="pc-map-dot"></div>
+        <div class="pc-map-city">${loc}</div>
+        <div class="pc-map-count">${count}人</div>
+      </div>
+    `;
+  });
+
+  el.innerHTML = `
+    <div class="pc-map">
+      <div class="pc-map-title">我的族人遍布</div>
+      <div class="pc-map-subtitle">${getFamilySurname()}氏家族分布图</div>
+      <div class="pc-map-list">${listHtml}</div>
+      <div class="pc-map-total">共 <strong>${total}</strong> 位族人</div>
+    </div>
+  `;
+}
+
+// ---- Render: Superlatives Poster ----
+function renderSuperlativesPoster(el) {
+  const surname = getFamilySurname();
+  const genMap = computeGenerations();
+
+  const oldest = findOldest();
+  const furthest = findFurthestTraveler();
+  const prolific = findMostChildren();
+
+  const genLabels = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  let items = '';
+
+  // Oldest
+  if (oldest.person) {
+    const name = privacyName(oldest.person, genMap);
+    items += `
+      <div class="pc-superlatives-item">
+        <span class="pc-sp-emoji">👴</span>
+        <div class="pc-sp-body">
+          <div class="pc-sp-label">最年长</div>
+          <div class="pc-sp-desc">${name}，享年${oldest.age}岁</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Furthest traveler
+  if (furthest) {
+    const name = privacyName(furthest.person, genMap);
+    items += `
+      <div class="pc-superlatives-item">
+        <span class="pc-sp-emoji">✈️</span>
+        <div class="pc-sp-body">
+          <div class="pc-sp-label">走得最远</div>
+          <div class="pc-sp-desc">${name}，远至${furthest.loc}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Most children
+  if (prolific.person) {
+    const name = privacyName(prolific.person, genMap);
+    items += `
+      <div class="pc-superlatives-item">
+        <span class="pc-sp-emoji">🌳</span>
+        <div class="pc-sp-body">
+          <div class="pc-sp-label">枝叶最茂</div>
+          <div class="pc-sp-desc">${name}，育有${prolific.count}位子女</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Most cities span
+  const cities = getCityCount();
+  items += `
+    <div class="pc-superlatives-item">
+      <span class="pc-sp-emoji">🗺️</span>
+      <div class="pc-sp-body">
+        <div class="pc-sp-label">分布最广</div>
+        <div class="pc-sp-desc">族人遍布${cities}座城市</div>
+      </div>
+    </div>
+  `;
+
+  el.innerHTML = `
+    <div class="pc-superlatives">
+      <div class="pc-superlatives-title">${surname}氏家族之最</div>
+      ${items}
+      <div class="pc-superlatives-footer">根脉 APP · 家族统计</div>
+    </div>
+  `;
+}
+
+// ---- Render: Timeline Poster ----
+function renderTimelinePoster(el) {
+  const moves = getMoveStories();
+  const earliest = getEarliestYear();
+  const latest = getLatestYear();
+
+  // Pick key milestones (up to 5)
+  const milestones = moves.filter(m => m.story.milestone).slice(0, 5);
+  if (milestones.length < 2) {
+    // fallback: use birth years
+    const genMap = computeGenerations();
+    const years = [];
+    for (const id in genMap) {
+      const p = getPerson(id);
+      if (p && p.birth) {
+        years.push({ year: parseInt(p.birth), label: privacyName(p, genMap) + '出生', gen: genMap[id] });
+      }
+    }
+    years.sort((a, b) => a.year - b.year);
+    const picked = [];
+    const step = Math.max(1, Math.floor(years.length / 4));
+    for (let i = 0; i < years.length && picked.length < 5; i += step) {
+      picked.push(years[i]);
+    }
+    renderTimelineContent(el, picked, earliest, latest);
+  } else {
+    const nodes = milestones.map(m => ({
+      year: parseInt(m.story.date) || 0,
+      label: m.story.title
+    }));
+    renderTimelineContent(el, nodes, earliest, latest);
+  }
+}
+
+function renderTimelineContent(el, nodes, earliest, latest) {
+  let nodesHtml = '';
+  nodes.forEach(n => {
+    nodesHtml += `
+      <div class="pc-tl-node">
+        <div class="pc-tl-dot"></div>
+        <div class="pc-tl-year">${n.year}</div>
+        <div class="pc-tl-label">${n.label}</div>
+      </div>
+    `;
+  });
+
+  const span = latest - earliest;
+
+  el.innerHTML = `
+    <div class="pc-timeline">
+      <div class="pc-timeline-title">我家族的穿越</div>
+      <div class="pc-timeline-axis">
+        <div class="pc-timeline-nodes">${nodesHtml}</div>
+      </div>
+      <div class="pc-timeline-summary">
+        <div class="pc-tl-summary-text">
+          从 <strong>${earliest}</strong> 到 <strong>${latest}</strong><br>
+          跨越 ${span} 年的家族记忆
+        </div>
+      </div>
+    </div>
+  `;
+}
 </script>
 
 </body>
